@@ -25,12 +25,12 @@ math_engine: katex
 
 이진화는 **픽셀 값이 임계값보다 크면 255, 작으면 0으로 설정**하는 방식으로 수행된다.
 
-\[
+$$
     I'(x,y) = \begin{cases}
         255, & I(x,y) > T \\
         0, & I(x,y) \leq T
     \end{cases}
-\]
+$$
 
 OpenCV의 `threshold()` 함수를 사용하여 이진화를 수행할 수 있다.
 
@@ -62,9 +62,9 @@ _, binary_otsu = cv2.threshold(img, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)
 
 전역 임계값을 사용하는 대신, 작은 영역별로 임계값을 다르게 적용하여 지역적 조도를 고려하는 방법이다.
 
-\[
+$$
     T(x,y) = \frac{1}{N} \sum_{(u,v) \in \mathcal{N}(x,y)} I(u,v) - C
-\]
+$$
 
 `cv2.adaptiveThreshold()`를 사용하여 적용 가능하다.
 
@@ -82,9 +82,9 @@ binary_adaptive = cv2.adaptiveThreshold(img, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C
 
 침식 연산은 객체의 경계를 깎아내며 작은 노이즈를 제거하는 데 사용된다.
 
-\[
+$$
     I'(x,y) = \min_{(u,v) \in \mathcal{N}(x,y)} I(u,v)
-\]
+$$
 
 ```python
 kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (3,3))
@@ -95,9 +95,9 @@ eroded = cv2.erode(img, kernel, iterations=1)
 
 팽창 연산은 객체의 경계를 확장하여 작은 구멍을 메우는 데 사용된다.
 
-\[
+$$
     I'(x,y) = \max_{(u,v) \in \mathcal{N}(x,y)} I(u,v)
-\]
+$$
 
 ```python
 dilated = cv2.dilate(img, kernel, iterations=1)
@@ -107,9 +107,9 @@ dilated = cv2.dilate(img, kernel, iterations=1)
 
 열기 연산은 **침식 후 팽창**을 적용하여 작은 객체를 제거하는 데 효과적이다.
 
-\[
+$$
     I' = D(E(I))
-\]
+$$
 
 ```python
 opened = cv2.morphologyEx(img, cv2.MORPH_OPEN, kernel)
@@ -119,9 +119,9 @@ opened = cv2.morphologyEx(img, cv2.MORPH_OPEN, kernel)
 
 닫기 연산은 **팽창 후 침식**을 적용하여 작은 구멍을 메우는 데 효과적이다.
 
-\[
+$$
     I' = E(D(I))
-\]
+$$
 
 ```python
 closed = cv2.morphologyEx(img, cv2.MORPH_CLOSE, kernel)
@@ -131,9 +131,9 @@ closed = cv2.morphologyEx(img, cv2.MORPH_CLOSE, kernel)
 
 객체의 윤곽선을 강조하는 연산으로, 팽창과 침식의 차이를 계산한다.
 
-\[
+$$
     I' = D(I) - E(I)
-\]
+$$
 
 ```python
 gradient = cv2.morphologyEx(img, cv2.MORPH_GRADIENT, kernel)

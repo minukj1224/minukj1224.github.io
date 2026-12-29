@@ -1,4 +1,15 @@
-# EfficientDet – Scalable and Efficient Object Detection
+---
+title: "[논문리뷰] EfficientDet: Scalable and Efficient Object Detection"
+last_modified_at: 2025-03-06
+
+tags:
+  - Computer Vision
+  - AI
+  - Object Detection
+  - EfficientDet Model
+
+excerpt: "EfficientDet 논문 리뷰"
+---
 
 ## 1. 연구 개요
 EfficientDet은 기존 객체 탐지(Object Detection) 모델보다 **더 작고 빠르면서도 높은 정확도**를 달성하기 위해 제안된 **스케일러블(Scalable)한 객체 탐지 모델**이다.

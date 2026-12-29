@@ -25,9 +25,9 @@ math_engine: katex
 
 이동 변환은 영상을 **가로(x) 및 세로(y) 방향으로 일정 크기만큼 이동**시키는 연산으로, 어파인 변환 행렬은 다음과 같이 표현된다.
 
-\[
+$$
   M_{translation} = \begin{bmatrix} 1 & 0 & a \\ 0 & 1 & b \end{bmatrix}
-\]
+$$
 
 ```python
 import cv2
@@ -45,9 +45,10 @@ translated = cv2.warpAffine(img, M, (img.shape[1], img.shape[0]))
 전단 변환(Shearing)은 영상을 **평행사변형 형태로 변형**시키는 변환이다.
 
 ### (1) x축 전단 변환
-\[
+
+$$
   M_{shear-x} = \begin{bmatrix} 1 & m & 0 \\ 0 & 1 & 0 \end{bmatrix}
-\]
+$$
 
 ```python
 M = np.float32([[1, 0.2, 0], [0, 1, 0]])
@@ -55,9 +56,10 @@ sheared_x = cv2.warpAffine(img, M, (img.shape[1] + 100, img.shape[0]))
 ```
 
 ### (2) y축 전단 변환
-\[
+
+$$
   M_{shear-y} = \begin{bmatrix} 1 & 0 & 0 \\ m & 1 & 0 \end{bmatrix}
-\]
+$$
 
 ```python
 M = np.float32([[1, 0, 0], [0.2, 1, 0]])
@@ -70,9 +72,9 @@ sheared_y = cv2.warpAffine(img, M, (img.shape[1], img.shape[0] + 100))
 
 크기 변환(Scaling)은 영상을 확대 또는 축소하는 변환이다.
 
-\[
+$$
   M_{scale} = \begin{bmatrix} s_x & 0 & 0 \\ 0 & s_y & 0 \end{bmatrix}
-\]
+$$
 
 ```python
 scaled = cv2.resize(img, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
@@ -84,9 +86,9 @@ scaled = cv2.resize(img, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
 
 회전 변환은 영상의 특정 기준점을 중심으로 일정 각도 회전시키는 연산이다.
 
-\[
+$$
   M_{rotation} = \begin{bmatrix} \cos\theta & -\sin\theta & x_0 \\ \sin\theta & \cos\theta & y_0 \end{bmatrix}
-\]
+$$
 
 ```python
 M = cv2.getRotationMatrix2D((img.shape[1]//2, img.shape[0]//2), 45, 1)

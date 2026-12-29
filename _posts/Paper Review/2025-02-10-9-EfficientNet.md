@@ -49,7 +49,7 @@ $$
 \alpha \cdot d, \beta \cdot w, \gamma \cdot r
 $$
 
-여기서, \( \alpha, \beta, \gamma \)는 scaling 계수를 의미하며, \( \phi \)는 전체 자원 증가 비율이다. 
+여기서, $$\alpha, \beta, \gamma$$는 scaling 계수를 의미하며, $$\phi$$는 전체 자원 증가 비율이다. 
 
 ### 3. MBConv (Mobile Inverted Bottleneck Convolution)
 - MobileNetV2에서 사용된 Inverted Residual Block을 기반으로 최적화된 구조.

@@ -74,12 +74,12 @@ img_low_contrast = adjust_contrast(img, 0.5)  # 대비 감소
 
 밝은 부분을 더 밝게, 어두운 부분을 더 어둡게 만들기 위해 **128을 중심으로 대비를 조절**하는 방식을 사용한다.
 
-\[
+$$
  dst(x, y) = src(x, y) + (src(x, y) - 128) * \alpha
-\]
+$$
 
-- \(\alpha > 0\) : 대비 증가 (더 밝고 어두운 부분이 강조됨)
-- \(\alpha < 0\) : 대비 감소 (밝기 차이 축소됨)
+- $$\alpha > 0$$ : 대비 증가 (더 밝고 어두운 부분이 강조됨)
+- $$\alpha < 0$$ : 대비 감소 (밝기 차이 축소됨)
 
 ```python
 def contrast_stretching(image, alpha):

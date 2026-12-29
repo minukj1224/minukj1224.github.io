@@ -33,9 +33,9 @@ math_engine: katex
 
 ### (1) 엠보싱 커널 정의
 
-\[
+$$
   K_{emboss} = \begin{bmatrix} -1 & -1 & 0 \\ -1 & 0 & 1 \\ 0 & 1 & 1 \end{bmatrix}
-\]
+$$
 
 ### (2) OpenCV를 활용한 엠보싱 적용
 
@@ -92,9 +92,9 @@ img_gaussian = cv2.GaussianBlur(img, (5,5), 2)
 
 샤프닝을 위해 먼저 블러링을 수행한 후, 블러된 영상을 원본 영상에서 빼는 방식이다.
 
-\[
+$$
   h(x) = f(x) + (f(x) - f'(x))
-\]
+$$
 
 ```python
 img_blur = cv2.GaussianBlur(img, (5,5), 5)

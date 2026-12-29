@@ -37,7 +37,7 @@ InceptionNet의 주요 기여는 다음과 같다:
 InceptionNet은 전통적인 CNN 모델과 달리, 다양한 크기의 필터를 동시에 적용하는 **Inception Module**을 도입하였다.
 
 ### 1. 입력 레이어
-- \( 224 \times 224 \) RGB 이미지 입력.
+- $$224 \times 224$$ RGB 이미지 입력.
 - 평균 제거 후 정규화된 데이터 사용.
 
 ### 2. Inception Module
