@@ -1,0 +1,2 @@
+{%- comment -%} 목록에 붙는 그림(2:1). meta.html을 먼저 부른다. 그림이 없는 글에는 아무것도 넣지 않는다. {%- endcomment -%}
+{%- if m_fig -%}<img class="fig" src="{{ '/assets/img/figures/' | relative_url }}{{ m_key }}-s.webp" width="880" height="440" alt="" loading="lazy" decoding="async">{%- endif -%}

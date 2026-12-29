@@ -1,9 +1,6 @@
-- title: Email
-  url: mailto://minukj1224@gmail.com
-  icon: fas fa-envelope
-- title: Twitter
-  url: https://twitter.com/minukj1224
-  icon: fab fa-twitter
 - title: GitHub
-  url: https://github.com/minukj1224/not-pure-poole
-  icon: fab fa-github
+  url: https://github.com/minukj1224
+- title: 이메일
+  url: mailto:minukj1224@gmail.com
+- title: RSS
+  url: /feed.xml

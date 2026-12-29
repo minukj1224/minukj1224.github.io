@@ -1,0 +1,23 @@
+{%- comment -%} 글 목록의 한 줄. include row.html post=post {%- endcomment -%}
+{%- include meta.html post=include.post -%}
+{%- assign row_url = include.post.url | relative_url -%}
+{%- assign row_tags = include.post.tags | join: ' ' -%}
+{%- capture row_find -%}{{ include.post.title }} {{ m_venue }} {{ m_topic.name }} {{ row_tags }}{%- endcapture -%}
+<article class="row{% unless m_fig %} bare{% endunless %}" data-topic="{{ m_topic.id }}" data-venue="{{ m_venue | split: " (" | first | escape }}" data-find="{{ row_find | downcase | escape }}">
+  {%- if m_fig %}
+  <a class="row-pic" href="{{ row_url }}" tabindex="-1" aria-hidden="true">{% include figure.html %}</a>
+  {%- endif %}
+  <div class="row-main">
+    <h3 class="row-title"><a href="{{ row_url }}">{% if m_short != "" %}<b>{{ m_short | escape }}</b><span class="sr">: </span><span class="row-full">{{ m_full | escape }}</span>{% else %}<b class="ko">{{ m_full | escape }}</b>{% endif %}</a></h3>
+    {%- if m_text != "" %}
+    <p class="row-text">{{ m_text }}</p>
+    {%- endif %}
+    <p class="row-meta">
+      {%- if m_venue != "" %}<span class="venue">{{ m_venue }}</span>{% endif %}
+      <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%Y년 %-m월 %-d일" }}</time>
+      {%- if m_topic %}<span class="topic">{{ m_topic.name }}</span>{% endif %}
+      {%- if m_paper != "" %}<a href="{{ m_paper }}">논문</a>{% endif %}
+      {%- if m_code != "" %}<a href="{{ m_code }}">코드</a>{% endif %}
+    </p>
+  </div>
+</article>

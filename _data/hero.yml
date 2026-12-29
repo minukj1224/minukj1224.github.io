@@ -1,0 +1,25 @@
+# 홈 상단 그림에서 사진 오른쪽에 놓이는 칸. topic을 적으면 그 주제의 글 목록으로 연결된다.
+- file: edge
+  name: Edge
+  model: Canny
+  topic: image-processing
+  alt: 나무와 설원 경계의 윤곽선
+- file: segmentation
+  name: Segmentation
+  model: SAM 2.1-L
+  topic: segmentation
+  alt: 나무, 하늘, 설원, 산을 색으로 구분한 분할 결과
+- file: depth
+  name: Depth
+  model: Depth Anything V2
+  alt: 가까울수록 밝게 나타낸 깊이 추정 결과
+- file: features
+  name: Features
+  model: ViT-L/14, PCA
+  topic: classification
+  alt: 나무는 주황색, 하늘은 파란색으로 나타난 patch feature
+- file: anomaly
+  name: Anomaly
+  model: PatchCore
+  topic: anomaly-detection
+  alt: 나무 부분만 밝게 나타난 이상 점수

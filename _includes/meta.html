@@ -1,0 +1,81 @@
+{%- comment -%}
+  글 제목과 본문 맨 앞의 인용 블록(학회, 논문 링크, 저자)에서 화면에 쓰는 값을 뽑는다.
+
+  사용: include meta.html post=post
+  결과: m_kind   제목 앞 대괄호 안의 말 (논문리뷰, 영상처리 기초)
+        m_short  모델 이름이나 약칭 (없으면 빈 값)
+        m_full   약칭을 뺀 제목
+        m_topic  _data/topics.yml의 항목
+        m_venue  학회 (CVPR 2025)
+        m_paper, m_code  논문 주소, 코드 주소
+        m_text   목록에 보이는 설명
+        m_key    그림 파일의 이름 (글 파일 이름에서 날짜를 빼고 빈칸을 _로 바꾼 것)
+        m_fig    그림 정보 (_data/figures/이름.yml). 그림이 없는 글은 nil
+{%- endcomment -%}
+{%- assign m_kind = "" -%}
+{%- assign m_short = "" -%}
+{%- assign m_full = include.post.title -%}
+{%- assign m_topic = nil -%}
+{%- assign m_venue = "" -%}
+{%- assign m_paper = "" -%}
+{%- assign m_code = "" -%}
+
+{%- assign m_c = m_full | slice: 0, 1 -%}
+{%- if m_c == "[" and m_full contains "] " -%}
+  {%- assign m_p = m_full | split: "] " -%}
+  {%- assign m_kind = m_p[0] | remove_first: "[" -%}
+  {%- capture m_x -%}[{{ m_kind }}] {% endcapture -%}
+  {%- assign m_full = m_full | remove_first: m_x -%}
+{%- endif -%}
+
+{%- if m_kind != "영상처리 기초" -%}
+  {%- assign m_c = m_full | slice: -1, 1 -%}
+  {%- if m_c == ")" and m_full contains " (" -%}
+    {%- assign m_short = m_full | split: " (" | last | remove: ")" -%}
+    {%- capture m_x %} ({{ m_short }}){% endcapture -%}
+    {%- assign m_full = m_full | remove: m_x -%}
+  {%- elsif m_full contains ": " -%}
+    {%- assign m_x = m_full | split: ": " | first -%}
+    {%- if m_x.size < 25 -%}
+      {%- assign m_short = m_x -%}
+      {%- capture m_x %}{{ m_short }}: {% endcapture -%}
+      {%- assign m_full = m_full | remove_first: m_x -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- for tag in include.post.tags -%}
+  {%- for t in site.data.topics -%}
+    {%- if t.tags contains tag -%}
+      {%- assign m_topic = t -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if m_topic -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+
+{%- assign m_head = include.post.content | slice: 0, 1200 -%}
+{%- assign m_x = m_head | strip_html | strip | slice: 0, 80 -%}
+{%- if m_x contains ". [" -%}
+  {%- assign m_venue = m_x | split: ". [" | first | remove_first: ">" | strip -%}
+  {%- assign m_head = m_head | split: "</p>" | first | split: 'href="' -%}
+  {%- for m_x in m_head offset: 1 -%}
+    {%- assign m_u = m_x | split: '"' | first -%}
+    {%- if m_u contains "github.com" -%}{%- assign m_code = m_u -%}{%- elsif m_paper == "" -%}{%- assign m_paper = m_u -%}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+
+{%- assign m_text = include.post.excerpt | strip_html | strip_newlines | strip -%}
+{%- if m_text contains "논문 리뷰. " -%}
+  {%- assign m_text = m_text | split: "논문 리뷰. " | last | split: "으로, 수식 유도" | first | split: ", 수식 유도" | first -%}
+{%- elsif m_text.size < 40 -%}
+  {%- assign m_x = include.post.content | split: "</h2>" -%}
+  {%- if m_x.size > 1 -%}
+    {%- assign m_text = m_x[1] | split: "</p>" | first | strip_html | strip_newlines | strip -%}
+    {%- assign m_x = m_text | split: "다. " -%}
+    {%- if m_x.size > 1 -%}{%- assign m_text = m_x[0] | append: "다." -%}{%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- assign m_key = include.post.slug | replace: " ", "_" -%}
+{%- assign m_fig = site.data.figures[m_key] -%}

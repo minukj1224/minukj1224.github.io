@@ -1,4 +1,6 @@
-- title: Blog
-  url: /
-- title: About
+- title: 태그
+  url: /tags/
+- title: 전체 목록
+  url: /dates/
+- title: 소개
   url: /about/

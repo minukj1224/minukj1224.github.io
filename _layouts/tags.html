@@ -1,0 +1,24 @@
+---
+layout: default
+---
+{%- comment -%} 태그 또는 카테고리별 글 목록. 글이 많은 순서로 보여 준다. {%- endcomment -%}
+{%- if page.type == "categories" -%}{%- assign groups = site.categories -%}{%- else -%}{%- assign groups = site.tags -%}{%- endif -%}
+{%- assign max = 0 -%}
+{%- for g in groups -%}{%- if g[1].size > max -%}{%- assign max = g[1].size -%}{%- endif -%}{%- endfor -%}
+<div class="wrap page">
+  <h1>{{ page.title }}</h1>
+  <ul class="tags cloud">
+    {%- for i in (1..max) reversed -%}{%- for g in groups -%}{%- if g[1].size == i %}
+    <li><a href="#{{ g[0] | slugify }}">{{ g[0] }}<small>{{ i }}</small></a></li>
+    {%- endif -%}{%- endfor -%}{%- endfor %}
+  </ul>
+  <div class="groups">
+    {%- for i in (1..max) reversed -%}{%- for g in groups -%}{%- if g[1].size == i %}
+    <section id="{{ g[0] | slugify }}">
+      <h2>{{ g[0] }}</h2>
+      {%- assign items = g[1] %}
+      {% include table.html posts=items %}
+    </section>
+    {%- endif -%}{%- endfor -%}{%- endfor %}
+  </div>
+</div>

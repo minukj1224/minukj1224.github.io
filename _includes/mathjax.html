@@ -1,1 +1,28 @@
+<script>
+  window.MathJax = {
+    chtml: { mtextInheritFont: true, matchFontHeight: false, scale: 1.08 },
+    startup: {
+      pageReady: function () {
+        return MathJax.startup.defaultPageReady().then(function () {
+          // 수식 뒤에 붙는 조사나 문장부호가 다음 줄로 떨어지지 않게 묶는다
+          document.querySelectorAll('.prose mjx-container:not([display="true"])').forEach(function (m) {
+            var room = m.closest('p, li, td, th, h2, h3, h4, blockquote, div').clientWidth;
+            if (m.offsetWidth > room) m.classList.add('wide');
+            if (m.offsetWidth > room * .7) return;
+            var after = m.nextSibling, before = m.previousSibling;
+            var tail = after && after.nodeType === 3 && /^[^\s(\[]{1,8}(?=\s|$)/.exec(after.data);
+            var head = before && before.nodeType === 3 && /[(\[‘“]$/.exec(before.data);
+            if (!tail && !head) return;
+            var s = document.createElement('span');
+            s.className = 'keep';
+            m.before(s);
+            if (head) { before.data = before.data.slice(0, -1); s.append(head[0]); }
+            s.append(m);
+            if (tail) { after.data = after.data.slice(tail[0].length); s.append(tail[0]); }
+          });
+        });
+      }
+    }
+  };
+</script>
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>

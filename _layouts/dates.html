@@ -1,0 +1,15 @@
+---
+layout: default
+---
+{%- assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
+<div class="wrap page">
+  <h1>{{ page.title }}</h1>
+  <div class="groups">
+    {%- for y in years %}
+    <section id="{{ y.name }}">
+      <h2>{{ y.name }}년</h2>
+      {% include table.html posts=y.items %}
+    </section>
+    {%- endfor %}
+  </div>
+</div>

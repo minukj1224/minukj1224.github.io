@@ -1,0 +1,51 @@
+# 글의 주제 목록.
+# 글에 달린 태그를 앞에서부터 보면서, 아래 tags에 처음으로 들어 있는 항목을 그 글의 주제로 쓴다.
+# 소개 페이지에 나오는 주제별 그림은 assets/img/topics/id.webp이다.
+
+- id: architecture
+  name: Model Architecture
+  tags: [Architecture, Model Architecture, Backbone, Normalization, CNN, MobileNet]
+
+- id: quantization
+  name: Quantization
+  tags: [Quantization, Post-Training Quantization, Quantization-Aware Training, Pruning, Knowledge Distillation, Model Compression]
+
+- id: classification
+  name: Classification
+  tags: [Classification, Image Classification, Representation Learning, Self-Supervised Learning]
+
+- id: object-detection
+  name: Object Detection
+  tags: [Object Detection, Detection, EfficientDet Model]
+
+- id: segmentation
+  name: Segmentation
+  tags: [Segmentation, Semantic Segmentation, Instance Segmentation, Panoptic Segmentation]
+
+- id: anomaly-detection
+  name: Anomaly Detection
+  tags: [Anomaly Detection]
+
+- id: ocr
+  name: OCR
+  tags: [OCR, Scene Text Recognition, Scene Text Detection, Document]
+
+- id: super-resolution
+  name: Super-Resolution
+  tags: [Super-Resolution, Image Super-Resolution]
+
+- id: enhancement
+  name: Image Enhancement
+  tags: [Image Enhancement, Low-Light Enhancement]
+
+- id: restoration
+  name: Image Restoration
+  tags: [Image Restoration, Deblurring, Denoising, Deraining, Dehazing]
+
+- id: generation
+  name: Image Generation
+  tags: [Image Generation, Diffusion Model]
+
+- id: image-processing
+  name: Image Processing
+  tags: [Image Processing, 영상처리]

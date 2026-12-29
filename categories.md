@@ -1,6 +1,6 @@
 ---
-layout: archive-taxonomies
+layout: tags
 permalink: /categories/
-title: Categories
+title: 카테고리
 type: categories
 ---

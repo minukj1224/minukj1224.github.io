@@ -1,5 +1,5 @@
 ---
-layout: archive-dates
+layout: dates
 permalink: /dates/
-title: Dates
+title: 전체 목록
 ---

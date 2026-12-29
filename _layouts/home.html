@@ -1,45 +1,73 @@
 ---
 layout: default
 ---
+{%- comment -%} 주제별 글 수를 센다 {%- endcomment -%}
+{%- assign seen = "" -%}
+{%- for post in site.posts -%}
+  {%- include meta.html post=post -%}
+  {%- capture seen -%}{{ seen }}{{ m_topic.id }},{%- endcapture -%}
+{%- endfor -%}
+{%- assign seen = seen | split: "," -%}
 
-{% include home-header.html %}
+<section class="hero">
+  <div class="wrap hero-text">
+    <h1>{{ page.heading | default: site.tagline }}</h1>
+    <p>{{ site.description }}</p>
+  </div>
+  <div class="panes">
+    <figure class="pane photo">
+      <div class="im"><div class="pic"><img src="{{ '/assets/img/hero/photo.webp' | relative_url }}" width="2601" height="1040" alt="눈 덮인 언덕에 나무 한 그루가 서 있는 사진. 나무에 검출 상자가 그려져 있다" fetchpriority="high"><span class="box" aria-hidden="true"><i>tree 0.80</i></span></div></div>
+      <figcaption><b><a href="#object-detection">Detection</a></b> YOLOE-11L</figcaption>
+    </figure>
+    {%- for h in site.data.hero %}
+    <figure class="pane" style="--i:{{ forloop.index }}">
+      <div class="im"><div class="pic"><img src="{{ '/assets/img/hero/' | relative_url }}{{ h.file }}.webp" width="860" height="1040" alt="{{ h.alt }}"><img class="in" src="{{ '/assets/img/hero/input.webp' | relative_url }}" width="860" height="1040" alt=""></div></div>
+      <figcaption><b>{% if h.topic and seen contains h.topic %}<a href="#{{ h.topic }}">{{ h.name }}</a>{% else %}{{ h.name }}{% endif %}</b> {{ h.model }}</figcaption>
+    </figure>
+    {%- endfor %}
+  </div>
+  <p class="wrap hero-note"><span>사진 한 장을 여섯 가지 방법으로 처리한 결과입니다.</span> <span>그림 위에서 좌우로 움직이면 원본과 비교할 수 있습니다.</span></p>
+</section>
+<script>
+  (function (h) {
+    var go = function () {
+      if (h.classList.contains('go')) return;
+      h.classList.add('go');
+      setTimeout(function () { h.classList.add('done'); }, 2200);
+    };
+    setTimeout(go, 2500);
+    Promise.all([].map.call(h.querySelectorAll('img'), function (i) { return i.decode().catch(function () {}); })).then(go);
+  })(document.querySelector('.hero'));
+</script>
 
-<div class="posts">
-  {% for post in paginator.posts %}
-  <section class="post-entry">
-    <h2 class="post-title">
-      <a href="{{ post.url | relative_url }}">
-        {{ post.title }}
-      </a>
-    </h2>
-
-    <div class="post-meta">
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date_to_string }}</time>
-      {%- if jekyll.environment == "production" and site.disqus -%}
-        <span> • </span>
-        <a class="comment-count" href="{{ post.url | relative_url }}#disqus_thread">
-          <span class="disqus-comment-count" data-disqus-url="{{ post.url | absolute_url }}"></span>
-        </a>
-      {%- endif -%}
+<div class="wrap index">
+  <aside class="side">
+    <form class="find" role="search">
+      <label class="sr" for="q">글 검색</label>
+      <input id="q" type="search" placeholder="모델, 제목, 태그 검색" autocomplete="off">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+    <div class="topics" role="group" aria-label="주제로 거르기">
+      <button type="button" data-topic="" aria-pressed="true"><span>전체</span><small>{{ site.posts.size }}</small></button>
+      {%- for t in site.data.topics %}
+      {%- assign n = 0 -%}
+      {%- for s in seen -%}{%- if s == t.id -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor %}
+      <button type="button" data-topic="{{ t.id }}" aria-pressed="false"{% if n == 0 %} disabled{% endif %}><span>{{ t.name }}</span><small>{{ n }}</small></button>
+      {%- endfor %}
     </div>
-
-    <p>{{ post.excerpt | strip_html }}</p>
+    <div class="venues">
+      <label class="sr" for="venue">학회로 거르기</label>
+      <select id="venue"><option value="">모든 학회</option></select>
+    </div>
+  </aside>
+  <section class="list">
+    <h2 class="sr">글 목록</h2>
+    <p class="list-info" role="status" hidden></p>
+    {%- for post in site.posts %}
+    {% include row.html post=post %}
+    {%- endfor %}
+    <p class="none" hidden>조건에 맞는 글이 없습니다. <button type="button" data-reset>조건 지우기</button></p>
+    <button class="more" type="button" hidden>더 보기</button>
   </section>
-  {% endfor %}
-  {%- if jekyll.environment == "production" and site.disqus -%}
-    <script id="dsq-count-scr" src="//{{ site.disqus }}.disqus.com/count.js" async></script>
-  {%- endif -%}
 </div>
-
-<div class="pagination">
-  {% if paginator.next_page %}
-    <a class="pagination-item older" href="{{ paginator.next_page_path | relative_url }}">Older</a>
-  {% else %}
-    <span class="pagination-item older">Older</span>
-  {% endif %}
-  {% if paginator.previous_page %}
-    <a class="pagination-item newer" href="{{ paginator.previous_page_path | prepend: relative_url }}">Newer</a>
-  {% else %}
-    <span class="pagination-item newer">Newer</span>
-  {% endif %}
-</div>
+<script src="{{ '/assets/js/home.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
