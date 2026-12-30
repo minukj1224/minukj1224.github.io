@@ -107,7 +107,7 @@ $$a$$가 들어 있는 항은 마지막 합뿐이고 0보다 작아질 수 없�
 
 밝기는 실수이므로 $$c_{-n}=c_n^*$$이다. $$+n$$과 $$-n$$ 항을 묶으면 실수 cosine 하나가 된다.
 
-$$\begin{aligned}c_ne^{i2\pi nx/T}+c_n^*e^{-i2\pi nx/T}&=2\,\mathrm{Re}\left(c_ne^{i2\pi nx/T}\right)\\&=2\vert c_n\vert\cos\left(\frac{2\pi nx}{T}+\arg c_n\right)\end{aligned}$$
+$$\begin{aligned}&c_ne^{i2\pi nx/T}+c_n^*e^{-i2\pi nx/T}\\[4pt]&=2\,\mathrm{Re}\left(c_ne^{i2\pi nx/T}\right)\\[4pt]&=2\vert c_n\vert\cos\left(\frac{2\pi nx}{T}+\arg c_n\right)\end{aligned}$$
 
 따라서 신호 전체는 평균 밝기와 cosine의 합이다.
 
@@ -117,7 +117,7 @@ $$n$$번째 cosine의 진폭은 $$2\vert c_n\vert$$이고 위상은 $$\arg c_n$$
 
 신호를 오른쪽으로 $$d$$픽셀 옮긴 $$f(x-d)$$의 계수는 $$y=x-d$$로 바꾸어 적분하면 구해진다. $$f$$가 주기 함수이므로 적분 구간이 옮겨져도 값은 같다.
 
-$$\begin{aligned}\frac1T\int_0^T f(x-d)\,e^{-i2\pi nx/T}dx&=\frac1T\int_0^T f(y)\,e^{-i2\pi n(y+d)/T}dy\\[4pt]&=c_n\,e^{-i2\pi nd/T}\end{aligned}$$
+$$\begin{aligned}&\frac1T\int_0^T f(x-d)\,e^{-i2\pi nx/T}dx\\[4pt]&=\frac1T\int_0^T f(y)\,e^{-i2\pi n(y+d)/T}dy\\[4pt]&=c_n\,e^{-i2\pi nd/T}\end{aligned}$$
 
 진폭은 그대로이고 위상만 $$n$$에 비례해 바뀐다. 물체가 어디에 있는지에 대한 정보는 진폭이 아니라 위상에 들어 있다.
 
@@ -139,7 +139,7 @@ $$\begin{aligned}c_n&=\frac1T\int_{-w/2}^{w/2}J\,e^{-i2\pi nx/T}dx\\[4pt]&=\frac
 
 $$N$$까지의 부분합 $$S_N$$에 계수의 정의를 넣고 합과 적분의 순서를 바꾼다. 합이 유한하므로 순서를 바꿀 수 있다.
 
-$$\begin{aligned}S_N(x)&=\sum_{\vert n\vert\le N}\left(\frac1T\int_0^Tf(y)\,e^{-i2\pi ny/T}dy\right)e^{i2\pi nx/T}\\[4pt]&=\frac1T\int_0^Tf(y)\,D_N(x-y)\,dy\end{aligned}$$
+$$\begin{aligned}S_N(x)&=\sum_{\vert n\vert\le N}c_n\,e^{i2\pi nx/T}\\[4pt]&=\frac1T\int_0^Tf(y)\sum_{\vert n\vert\le N}e^{i2\pi n(x-y)/T}dy\\[4pt]&=\frac1T\int_0^Tf(y)\,D_N(x-y)\,dy\end{aligned}$$
 
 $$D_N(x)=\sum_{n=-N}^{N}e^{i2\pi nx/T}$$
 
@@ -159,7 +159,7 @@ $$S_N(t)=B+\frac J2+\frac{2J}{\pi}\sum_{k=0}^{K-1}\frac{\sin(2k+1)\theta}{2k+1}$
 
 미분하면 분모의 $$2k+1$$이 없어지고 cosine의 합이 된다.
 
-$$S_N'(t)=\frac{4J}{T}\sum_{k=0}^{K-1}\cos(2k+1)\theta=\frac{2J}{T}\cdot\frac{\sin2K\theta}{\sin\theta}$$
+$$\begin{aligned}S_N'(t)&=\frac{4J}{T}\sum_{k=0}^{K-1}\cos(2k+1)\theta\\[4pt]&=\frac{2J}{T}\cdot\frac{\sin2K\theta}{\sin\theta}\end{aligned}$$
 
 두 번째 등호는 다음 항등식을 $$k=0$$부터 $$K-1$$까지 더해 얻는다. 이웃한 항끼리 지워지고 $$\sin2K\theta$$만 남는다.
 
@@ -195,7 +195,7 @@ $$\begin{aligned}\sigma_N(x)&=\frac1{N+1}\sum_{m=0}^{N}S_m(x)\\[4pt]&=\sum_{\ver
 
 주파수를 $$N$$에서 한 번에 자르지 않고 가중치를 1에서 0까지 직선으로 줄이는 것과 같다. 대응하는 kernel은 Dirichlet kernel의 평균이다. $$\psi=\pi x/T$$로 놓고 다음 항등식을 $$m=0$$부터 $$N$$까지 더한다.
 
-$$2\sin\psi\sin(2m+1)\psi=\cos2m\psi-\cos(2m+2)\psi$$
+$$\begin{aligned}&2\sin\psi\sin(2m+1)\psi\\&=\cos2m\psi-\cos(2m+2)\psi\end{aligned}$$
 
 이웃한 항이 지워져 닫힌 식이 나온다.
 
@@ -221,7 +221,7 @@ $$k(x)=a\left(\vert x\vert^3-5\vert x\vert^2+8\vert x\vert-4\right)$$
 
 에지를 지난 첫 번째 밝은 픽셀과 그다음 픽셀 사이에서, 첫 번째 밝은 픽셀로부터 $$t$$만큼 떨어진 위치($$0\le t<1$$)의 값을 구한다. bicubic은 가까운 픽셀 4개를 쓰고 그중 어두운 픽셀은 거리가 $$1+t$$인 하나이다. $$\vert x\vert=1+t$$를 넣어 전개하면 가중치가 간단해진다.
 
-$$\begin{aligned}k(1+t)&=a\left[(1+t)^3-5(1+t)^2+8(1+t)-4\right]\\&=a\left(t^3-2t^2+t\right)=a\,t(1-t)^2\end{aligned}$$
+$$\begin{aligned}&k(1+t)\\&=a\left[(1+t)^3-5(1+t)^2+8(1+t)-4\right]\\&=a\left(t^3-2t^2+t\right)\\&=a\,t(1-t)^2\end{aligned}$$
 
 가중치의 합은 1이므로 밝은 픽셀 3개의 가중치 합은 $$1-k(1+t)=1+\vert a\vert\,t(1-t)^2$$이다. $$t(1-t)^2$$의 도함수 $$(1-t)(1-3t)$$는 $$t=1/3$$에서 0이 되고, 이때 값은 $$4/27$$이다.
 
@@ -305,10 +305,17 @@ $$N=1$$에서 128까지 고양이 사진은 두 배마다 평균 3.4 dB, 나무 
 
 첫 그림의 행에서 눈의 밝기는 중앙값이 193.3, 줄기는 69.2이고 줄기의 폭은 18픽셀이다. 이 행을 $$J=-124.1$$, $$w=18$$인 사각 펄스로 놓고 계산한 $$\vert c_n\vert$$와 사진에서 직접 구한 $$\vert c_n\vert$$를 비교했다.
 
-| n | 1 | 5 | 10 | 15 | 20 | 28 | 33 | 40 | 50 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 사진 | 3.76 | 4.08 | 3.76 | 2.85 | 1.57 | 0.17 | 0.57 | 1.04 | 0.75 |
-| 사각 펄스 | 4.35 | 4.14 | 3.53 | 2.62 | 1.59 | 0.07 | 0.58 | 0.95 | 0.54 |
+| n | 사진 | 사각 펄스 |
+| ---: | ---: | ---: |
+| 1 | 3.76 | 4.35 |
+| 5 | 4.08 | 4.14 |
+| 10 | 3.76 | 3.53 |
+| 15 | 2.85 | 2.62 |
+| 20 | 1.57 | 1.59 |
+| 28 | 0.17 | 0.07 |
+| 33 | 0.57 | 0.58 |
+| 40 | 1.04 | 0.95 |
+| 50 | 0.75 | 0.54 |
 
 밝기 차이와 폭이라는 두 숫자만으로 $$n=50$$까지의 계수가 대체로 맞는다. 사각 펄스의 계수는 $$n=T/w=28.4$$에서 처음 0이 되고, 사진에서도 $$n=50$$까지 중에서 $$n=29$$의 값이 0.11로 가장 작다. 반대로 스펙트럼에서 값이 0에 가까워지는 위치를 찾으면 물체의 폭을 $$T/n$$으로 구할 수 있다.
 
