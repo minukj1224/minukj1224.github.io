@@ -1,0 +1,12 @@
+{%- comment -%}
+본문 그림. 그림은 assets/img/image-processing 아래에 PC용(이름.webp)과 휴대폰용(이름-m.webp) 두 장을 둔다.
+src: 폴더/이름, w와 h: PC용 크기, mw와 mh: 휴대폰용 크기, alt: 그림을 대신하는 설명, text: 그림 아래 설명
+{%- endcomment -%}
+{%- assign plot = "/assets/img/image-processing/" | append: include.src -%}
+<figure class="plot">
+<picture>
+<source media="(max-width: 700px)" srcset="{{ plot }}-m.webp" width="{{ include.mw }}" height="{{ include.mh }}">
+<img src="{{ plot }}.webp" width="{{ include.w }}" height="{{ include.h }}" alt="{{ include.alt }}">
+</picture>
+<figcaption>{{ include.text }}</figcaption>
+</figure>

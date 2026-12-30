@@ -202,6 +202,10 @@ html:has(.zoom[open]) { overflow: hidden; }
 .prose li::marker { color: var(--ink2); font-variant-numeric: tabular-nums; }
 .prose blockquote { margin-inline: 0; padding: 2px 0 2px 20px; border-left: 3px solid var(--line); color: var(--ink2); }
 .prose img { display: block; width: auto; max-height: 85vh; margin-inline: auto; background: #fff; }
+.prose .plot { margin-block: 1.9em; }
+.prose .plot img { width: 100%; max-height: none; }
+.prose .plot figcaption { margin-top: 10px; color: var(--ink2); font-size: 14.5px; line-height: 1.6; }
+[data-theme="dark"] .prose .plot img { filter: brightness(.9); }
 .prose .scroll { overflow-x: auto; margin-top: 1.4em; }
 .prose table { width: 100%; border-collapse: collapse; border-block: 2px solid var(--ink); font-size: 15px; line-height: 1.5; font-variant-numeric: tabular-nums; }
 .prose th, .prose td { padding: 7px 14px 7px 0; text-align: left; vertical-align: top; }

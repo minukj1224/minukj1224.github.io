@@ -55,6 +55,18 @@ python3 tools/paper_figure.py cut paper.pdf 4 55,60,556,292 PFT "PFT 전체 구�
 - 영상처리 기초 글의 그림은 고양이 사진과 눈밭 나무 사진을 처리한 결과이다.
 - 파일이 없는 글은 그림 없이 나온다.
 
+## 본문 그림
+
+영상처리 글의 본문에는 직접 계산한 그림을 넣는다. PC용 `assets/img/image-processing/폴더/이름.webp`와 휴대폰용 `이름-m.webp`를 같이 두고 글에서 이렇게 쓴다.
+
+```liquid
+{% include plot.html src="폴더/이름" w=736 h=430 mw=350 mh=640 alt="그림을 대신하는 설명" text="그림 아래에 나오는 설명" %}
+```
+
+`w`, `h`는 PC용 크기이고 `mw`, `mh`는 휴대폰용 크기이다. `text` 안의 수식은 `\( ... \)`로 쓴다.
+
+## 그 밖의 그림
+
 홈 상단 그림은 `assets/img/hero`에 있고, 칸의 이름과 연결할 주제는 `_data/hero.yml`에 적는다. 소개 페이지의 주제별 그림은 `assets/img/topics`에 있다. 모두 같은 두 사진을 모델에 넣어 얻은 출력이다.
 
 | 그림 | 쓴 모델 |
