@@ -27,7 +27,7 @@
 
 - id: binary
   name: 이진 영상과 형태
-  text: Otsu, Morphology, 거리 변환, 모멘트, Hough 변환
+  text: Otsu, Morphology, 거리 변환, Hough 변환, 타원 맞춤
   tags: [Binary Image, Otsu, Thresholding, Morphology, Hough Transform]
 
 - id: feature
@@ -37,7 +37,7 @@
 
 - id: geometry
   name: 기하와 카메라
-  text: Homography, 카메라 보정, 스테레오, PnP, ICP
+  text: Homography, 카메라 보정, 스테레오, ICP, 렌즈와 초점
   tags: [Camera Geometry, Homography, Camera Calibration]
 
 - id: motion
