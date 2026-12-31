@@ -7,22 +7,22 @@
 
 - id: frequency
   name: 주파수 분석
-  text: 푸리에 급수와 변환, FFT, Wavelet
+  text: 푸리에 급수와 변환, FFT, Wavelet, Gabor Filter
   tags: [Frequency Analysis]
 
 - id: filter
   name: 필터와 보간
-  text: Gaussian, Canny, 보간, 피라미드
+  text: Gaussian, Canny, 보간, 아핀 변환, 피라미드
   tags: [Image Filtering, Edge Detection, Interpolation, Image Pyramid]
 
 - id: restoration
   name: 잡음과 복원
-  text: 잡음 모델, Wiener, Non-local Means
+  text: 잡음 모델, Wiener, 모션 블러, Non-local Means, BM3D
   tags: [Image Restoration, Noise Model, Wiener Filter, Bilateral Filter, Non-local Means, Total Variation, Denoising, Deblurring, Image Quality, PSNR]
 
 - id: color
   name: 밝기와 색
-  text: 감마, 색 공간, 히스토그램
+  text: 감마, 색 공간, 히스토그램, 양자화, 조명 보정
   tags: [Color and Tone, Gamma, Color Space, Histogram Equalization]
 
 - id: binary
@@ -32,7 +32,7 @@
 
 - id: feature
   name: 특징점과 매칭
-  text: Harris, SIFT
+  text: Template Matching, Harris, SIFT
   tags: [Image Features, Harris Corner, Feature Detection, SIFT, Feature Matching]
 
 - id: geometry
