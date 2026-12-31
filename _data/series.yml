@@ -32,12 +32,12 @@
 
 - id: feature
   name: 특징점과 매칭
-  text: Harris, SIFT, ORB, HOG, LBP, AdaBoost
+  text: Harris, SIFT, HOG, AdaBoost, 홍채와 지문
   tags: [Image Features, Harris Corner, Feature Detection, SIFT, Feature Matching]
 
 - id: geometry
   name: 기하와 카메라
-  text: Homography, 카메라 보정
+  text: Homography, 카메라 보정, 스테레오, PnP, ICP
   tags: [Camera Geometry, Homography, Camera Calibration]
 
 - id: motion
@@ -47,7 +47,7 @@
 
 - id: representation
   name: 압축과 표현
-  text: PCA, 저계수 근사, 엔트로피 부호화
+  text: 움직임 보상과 동영상 압축
   tags: [Image Compression, Image Representation]
 
 - id: etc
