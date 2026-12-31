@@ -1,0 +1,3 @@
+text: "나무 사진을 확대한 결과. 원본 화소, bilinear, 계수를 구하지 않은 B-spline, 계수를 구한 B-spline"
+width: 1200
+height: 600
