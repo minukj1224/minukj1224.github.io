@@ -7,7 +7,7 @@
 
 - id: frequency
   name: 주파수 분석
-  text: 푸리에 급수와 변환, FFT, Wavelet, Gabor Filter
+  text: 푸리에 급수와 변환, FFT, Wavelet, CT 재구성
   tags: [Frequency Analysis]
 
 - id: filter
