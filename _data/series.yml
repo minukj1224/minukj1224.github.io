@@ -42,7 +42,7 @@
 
 - id: motion
   name: 분할과 움직임
-  text: Optical Flow
+  text: Optical Flow, Kalman Filter, 배경 차분
   tags: [Image Segmentation, Motion Analysis, Optical Flow]
 
 - id: representation
