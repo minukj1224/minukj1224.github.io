@@ -34,38 +34,75 @@ layout: default
 </section>
 
 {%- comment -%} 주제마다 글을 센다. 메뉴와 전체 글에 나오는 수와 같다. {%- endcomment -%}
-{%- capture ids -%}{%- for post in site.posts -%}{%- include meta.html post=post -%}{{ m_topic.id }},{%- endfor -%}{%- endcapture -%}
-{%- assign ids = ids | split: "," %}
+{%- include ids.html posts=site.posts kinds=site.data.topics -%}
+{%- assign files = site.static_files | map: "path" %}
 <section class="topics-home wrap" aria-labelledby="h-topic">
   <div class="sec-head"><h2 id="h-topic">주제</h2></div>
   <ul class="kinds">
     {%- for t in site.data.topics -%}
       {%- unless t.group -%}{%- continue -%}{%- endunless -%}
-      {%- assign n = 0 -%}{%- for id in ids -%}{%- if id == t.id -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
-      {%- if n == 0 -%}{%- continue -%}{%- endif %}
-    <li><a href="{{ '/dates/' | relative_url }}#{{ t.id }}"><span class="tile"><img src="{{ '/assets/img/topics/' | relative_url }}{{ t.id }}.webp" width="640" height="480" alt="" loading="lazy" decoding="async"></span><b>{{ t.name }}</b><small>{{ n }}편</small></a></li>
+      {%- capture key -%},{{ t.id }},{%- endcapture -%}{%- assign n = i_text | split: key | size | minus: 1 -%}
+      {%- if n == 0 -%}{%- continue -%}{%- endif -%}
+      {%- capture pic -%}/assets/img/topics/{{ t.id }}.webp{%- endcapture %}
+    <li><a href="{{ '/dates/' | relative_url }}#{{ t.id }}"><span class="tile">{% if files contains pic %}<img src="{{ pic | relative_url }}" width="640" height="480" alt="" loading="lazy" decoding="async">{% endif %}</span><b>{{ t.name }}</b><small>{{ n }}편</small></a></li>
     {%- endfor %}
     <li><a class="all" href="{{ '/dates/' | relative_url }}#papers"><span class="tile"><b>{{ papers.size }}편</b><span>논문 리뷰 모두 보기</span></span></a></li>
   </ul>
 </section>
 
 {%- if series.size > 0 %}
+{%- assign rest = site.data.series | last -%}
+{%- include ids.html posts=series kinds=site.data.series other=rest.id -%}
+{%- assign first = series | first -%}{%- include meta.html post=first -%}{%- assign first = m_full -%}
+{%- assign last = series | last -%}{%- include meta.html post=last -%}{%- assign last = m_full -%}
+{%- comment -%} 묶음이 다섯 개까지는 열 편씩, 그보다 많으면 네 편씩 보여 주고 OpenCV 기초를 덧붙인다. 한 편만 남으면 그 글도 보여 준다. {%- endcomment -%}
+{%- assign basics = site.posts | where_exp: "p", "p.title contains '[영상처리 기초]'" | reverse -%}
+{%- assign shown = i_ids | uniq | size -%}
+{%- assign cap = 10 -%}{%- if shown > 5 -%}{%- assign cap = 4 -%}{%- endif %}
 <section class="series" aria-labelledby="h-series">
   <div class="wrap">
-    <div class="sec-head"><h2 id="h-series">영상처리</h2><a href="{{ '/image-processing/' | relative_url }}">{{ series.size }}편 모두 보기</a><p>푸리에 급수부터 Hough 변환까지, 식을 유도하고 사진으로 확인했습니다.</p></div>
-    <div class="groups">
-      {%- for g in site.data.series %}
-      {%- assign off = g.from | minus: 1 -%}{%- assign lim = g.to | minus: off %}
+    <div class="sec-head"><h2 id="h-series">영상처리</h2><a href="{{ '/image-processing/' | relative_url }}">{{ series.size }}편 모두 보기</a><p>{{ first }}부터 {{ last }}까지, 식을 유도하고 사진으로 확인했습니다.</p></div>
+    <div class="groups{% if shown > 5 %} many{% endif %}">
+      {%- for g in site.data.series -%}
+      {%- unless i_ids contains g.id -%}{%- continue -%}{%- endunless -%}
+      {%- capture pic -%}/assets/img/series/{{ g.id }}.webp{%- endcapture %}
       <section class="group">
-        <img src="{{ '/assets/img/series/' | relative_url }}{{ g.pic }}.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
-        <h3>{{ g.name }}</h3>
-        <ol start="{{ g.from }}">
-          {%- for post in series offset: off limit: lim -%}{%- include meta.html post=post %}
+        {%- if files contains pic %}
+        <img src="{{ pic | relative_url }}" width="800" height="500" alt="" loading="lazy" decoding="async">
+        {%- endif %}
+        {%- capture key -%},{{ g.id }},{%- endcapture -%}{%- assign all = i_text | split: key | size | minus: 1 -%}
+        {%- assign lim = cap -%}{%- assign n = cap | plus: 1 -%}{%- if all == n -%}{%- assign lim = all -%}{%- endif %}
+        <h3><a href="{{ '/image-processing/' | relative_url }}#{{ g.id }}">{{ g.name }}</a><small>{{ all }}편</small></h3>
+        <ol>
+          {%- assign n = 0 -%}
+          {%- for id in i_ids -%}
+          {%- if id != g.id -%}{%- continue -%}{%- endif -%}
+          {%- assign n = n | plus: 1 -%}{%- if n > lim -%}{%- break -%}{%- endif -%}
+          {%- assign post = series[forloop.index0] -%}{%- include meta.html post=post %}
           <li><a href="{{ post.url | relative_url }}">{{ m_full }}</a></li>
           {%- endfor %}
+          {%- if all > lim %}
+          <li class="rest"><a href="{{ '/image-processing/' | relative_url }}#{{ g.id }}">{{ all | minus: lim }}편 더 보기<span class="sr">: {{ g.name }}</span></a></li>
+          {%- endif %}
         </ol>
       </section>
       {%- endfor %}
+      {%- if shown > 5 and basics.size > 0 %}
+      <section class="group">
+        {%- if files contains "/assets/img/series/opencv.webp" %}
+        <img src="{{ '/assets/img/series/opencv.webp' | relative_url }}" width="800" height="500" alt="" loading="lazy" decoding="async">
+        {%- endif %}
+        <h3><a href="{{ '/image-processing/' | relative_url }}#opencv">OpenCV 기초</a><small>{{ basics.size }}편</small></h3>
+        <ol>
+          {%- for post in basics limit: cap -%}{%- include meta.html post=post %}
+          <li><a href="{{ post.url | relative_url }}">{{ m_full }}</a></li>
+          {%- endfor %}
+          {%- if basics.size > cap %}
+          <li class="rest"><a href="{{ '/image-processing/' | relative_url }}#opencv">{{ basics.size | minus: cap }}편 더 보기<span class="sr">: OpenCV 기초</span></a></li>
+          {%- endif %}
+        </ol>
+      </section>
+      {%- endif %}
     </div>
   </div>
 </section>

@@ -1,26 +1,33 @@
-# 영상처리 글의 묶음. from과 to는 날짜 순서로 센 글의 번호다. pic은 그림의 이름이면서 /image-processing/ 안의 주소다.
-- name: 주파수 분석
+# 영상처리 글의 묶음. 여기에 적은 순서대로 나온다.
+# 글에 달린 태그를 앞에서부터 보면서, 아래 tags에 처음으로 들어 있는 묶음에 그 글을 넣는다.
+# 묶음 안에서는 날짜 순서로 나온다. 글이 없는 묶음은 나오지 않는다.
+# 맞는 태그가 없는 글은 맨 끝의 묶음에 들어간다.
+# id는 /image-processing/ 안의 주소이고, 그림의 이름(assets/img/series/id.webp, 800×500)이다. 그림은 없어도 된다.
+
+- id: frequency
+  name: 주파수 분석
   text: 푸리에 급수와 변환, FFT, DCT, Wavelet
-  pic: frequency
-  from: 1
-  to: 10
-- name: 필터와 보간
+  tags: [Frequency Analysis]
+
+- id: filter
+  name: 필터와 보간
   text: Gaussian, Canny, 보간, 피라미드
-  pic: filter
-  from: 11
-  to: 15
-- name: 잡음과 복원
+  tags: [Image Filtering, Edge Detection, Interpolation, Image Pyramid]
+
+- id: restoration
+  name: 잡음과 복원
   text: 잡음 모델, Wiener, Non-local Means
-  pic: restoration
-  from: 16
-  to: 21
-- name: 밝기와 색
+  tags: [Noise Model, Wiener Filter, Bilateral Filter, Non-local Means, Total Variation, Denoising, Deblurring, Image Quality, PSNR]
+
+- id: color
+  name: 밝기와 색
   text: 색 공간, 히스토그램, Otsu
-  pic: color
-  from: 22
-  to: 24
-- name: 특징점과 기하
+  tags: [Gamma, Color Space, Histogram Equalization, Otsu, Thresholding]
+
+- id: geometry
+  name: 특징점과 기하
   text: SIFT, Homography, Optical Flow
-  pic: geometry
-  from: 25
-  to: 30
+  tags: [Harris Corner, Feature Detection, SIFT, Feature Matching, Homography, Camera Calibration, Optical Flow, Hough Transform]
+
+- id: etc
+  name: 그 밖의 글

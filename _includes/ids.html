@@ -1,0 +1,26 @@
+{%- comment -%}
+  글마다 태그를 앞에서부터 보면서 처음으로 맞는 묶음을 정한다.
+
+  사용: include ids.html posts=글 kinds=site.data.topics
+        묶음은 id와 tags가 있는 목록이다. other를 주면 맞는 태그가 없는 글에 그 id를 쓴다.
+  결과: i_ids   글마다 묶음의 id. posts와 순서가 같다.
+        i_text  ",id," 모양으로 이은 문자열. 묶음의 글 수는 split: ",id," 결과의 크기에서 1을 뺀 값이다.
+
+  모든 페이지의 메뉴에서 부르므로 글을 하나씩 열지 않고 태그를 문자열로 바꿔서 한 번에 찾는다.
+{%- endcomment -%}
+{%- assign i_text = include.posts | map: "tags" | jsonify -%}
+{%- for i_k in include.kinds -%}
+  {%- capture i_r -%}<{{ i_k.id }}>{%- endcapture -%}
+  {%- for i_t in i_k.tags -%}
+    {%- capture i_q -%}"{{ i_t }}"{%- endcapture -%}
+    {%- assign i_text = i_text | replace: i_q, i_r -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign i_rows = i_text | split: "],[" -%}
+{%- capture i_text -%}
+  {%- for i_row in i_rows -%}
+    {%- assign i_c = i_row | split: "<" -%}
+    {%- if i_c.size > 1 %},{{ i_c[1] | split: ">" | first }},{% else %},{{ include.other | default: "-" }},{% endif -%}
+  {%- endfor -%}.
+{%- endcapture -%}
+{%- assign i_ids = i_text | remove: "." | replace: ",,", "," | remove_first: "," | split: "," -%}

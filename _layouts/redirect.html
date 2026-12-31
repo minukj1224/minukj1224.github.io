@@ -1,0 +1,20 @@
+<!doctype html>
+{%- comment -%} 날짜를 바꾼 글의 옛 주소. 글의 redirect_from에 적은 주소마다 이 화면이 하나씩 생긴다. {%- endcomment %}
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>새 주소로 이동합니다</title>
+  <link rel="canonical" href="{{ page.redirect.to | escape }}">
+  <meta name="robots" content="noindex">
+  <script>location={{ page.redirect.to | jsonify }}+location.hash</script>
+  <noscript><meta http-equiv="refresh" content="0; url={{ page.redirect.to | escape }}"></noscript>
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 0; padding: 40px 24px; font: 17px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  </style>
+</head>
+<body>
+  <p><a href="{{ page.redirect.to | escape }}">새 주소로 이동합니다</a></p>
+</body>
+</html>

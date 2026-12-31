@@ -1,27 +1,55 @@
 ---
 layout: default
 ---
-{%- comment -%} 영상처리 글을 묶음마다 순서대로 보여 준다. 묶음은 _data/series.yml에 있다. {%- endcomment -%}
+{%- comment -%} 영상처리 글을 묶음마다 날짜 순서로 보여 준다. 묶음은 _data/series.yml에 있다. {%- endcomment -%}
 {%- assign series = site.posts | where_exp: "p", "p.title contains '[영상처리]'" | reverse -%}
 {%- assign basics = site.posts | where_exp: "p", "p.title contains '[영상처리 기초]'" | reverse -%}
-<div class="wrap page course">
+{%- assign rest = site.data.series | last -%}
+{%- include ids.html posts=series kinds=site.data.series other=rest.id -%}
+{%- assign files = site.static_files | map: "path" -%}
+{%- assign first = series | first -%}{%- include meta.html post=first -%}{%- assign first = m_full -%}
+{%- assign last = series | last -%}{%- include meta.html post=last -%}{%- assign last = m_full -%}
+{%- assign shown = 0 -%}
+{%- capture jump -%}
+  {%- for g in site.data.series -%}
+    {%- capture key -%},{{ g.id }},{%- endcapture -%}{%- assign n = i_text | split: key | size | minus: 1 -%}
+    {%- if n == 0 -%}{%- continue -%}{%- endif -%}{%- assign shown = shown | plus: 1 %}
+    <li><a href="#{{ g.id }}">{{ g.name }}<small>{{ n }}</small></a></li>
+  {%- endfor -%}
+  {%- if basics.size > 0 %}
+    <li><a href="#opencv">OpenCV 기초<small>{{ basics.size }}</small></a></li>
+  {%- endif -%}
+{%- endcapture -%}
+<div class="wrap page course{% if series.size > 99 %} long{% endif %}">
   <header class="page-head">
     <h1>{{ page.title }}</h1>
-    <p>푸리에 급수부터 Hough 변환까지, 식을 유도하고 사진으로 확인한 글 {{ series.size }}편입니다. 처음부터 순서대로 읽을 수 있게 묶었습니다.</p>
+    <p>{{ first }}부터 {{ last }}까지, 식을 유도하고 사진으로 확인한 글 {{ series.size }}편입니다. {% if shown > 5 %}번호 순서대로 읽으면 기초부터 차례로 볼 수 있습니다.{% else %}처음부터 순서대로 읽을 수 있게 묶었습니다.{% endif %}</p>
   </header>
-  {%- for g in site.data.series %}
-  {%- assign off = g.from | minus: 1 -%}{%- assign lim = g.to | minus: off %}
-  <section class="part" id="{{ g.pic }}">
+  {%- comment -%} 묶음이 많으면 위에서 골라 갈 수 있게 한다 {%- endcomment -%}
+  {%- if shown > 5 %}
+  <ul class="tags cloud jump" aria-label="묶음">{{ jump }}
+  </ul>
+  {%- endif %}
+  {%- for g in site.data.series -%}
+  {%- unless i_ids contains g.id -%}{%- continue -%}{%- endunless -%}
+  {%- capture pic -%}/assets/img/series/{{ g.id }}.webp{%- endcapture %}
+  <section class="part" id="{{ g.id }}">
     <div class="part-head">
-      <img src="{{ '/assets/img/series/' | relative_url }}{{ g.pic }}.webp" width="800" height="500" alt=""{% unless forloop.first %} loading="lazy"{% endunless %} decoding="async">
+      {%- if files contains pic %}
+      <img src="{{ pic | relative_url }}" width="800" height="500" alt=""{% unless forloop.first %} loading="lazy"{% endunless %} decoding="async">
+      {%- endif %}
       <h2>{{ g.name }}</h2>
+      {%- if g.text %}
       <p>{{ g.text }}</p>
+      {%- endif %}
     </div>
-    <ol start="{{ g.from }}">
-      {%- for post in series offset: off limit: lim -%}
+    <ol>
+      {%- for id in i_ids -%}
+      {%- if id != g.id -%}{%- continue -%}{%- endif -%}
+      {%- assign post = series[forloop.index0] -%}
       {%- include meta.html post=post -%}
       {%- assign line = m_text | split: "다. " | first -%}{%- if line.size < m_text.size -%}{%- assign line = line | append: "다." -%}{%- endif %}
-      <li><a href="{{ post.url | relative_url }}"><b>{{ m_full | escape }}</b><span>{{ line }}</span></a></li>
+      <li><a data-n="{{ forloop.index }}" href="{{ post.url | relative_url }}"><b>{{ m_full | escape }}</b><span>{{ line }}</span></a></li>
       {%- endfor %}
     </ol>
   </section>
@@ -29,13 +57,16 @@ layout: default
   {%- if basics.size > 0 %}
   <section class="part" id="opencv">
     <div class="part-head">
+      {%- if files contains "/assets/img/series/opencv.webp" %}
+      <img src="{{ '/assets/img/series/opencv.webp' | relative_url }}" width="800" height="500" alt="" loading="lazy" decoding="async">
+      {%- endif %}
       <h2>OpenCV 기초</h2>
       <p>밝기, 필터링, 기하 변환, 모폴로지</p>
     </div>
     <ol>
       {%- for post in basics -%}
       {%- include meta.html post=post %}
-      <li><a href="{{ post.url | relative_url }}"><b>{{ m_full | escape }}</b><span>{{ m_text }}</span></a></li>
+      <li><a data-n="{{ forloop.index }}" href="{{ post.url | relative_url }}"><b>{{ m_full | escape }}</b><span>{{ m_text }}</span></a></li>
       {%- endfor %}
     </ol>
   </section>

@@ -24,6 +24,10 @@ plugins:
   - jekyll-sitemap
   - jekyll-redirect-from
 
+# 옛 주소의 목록(redirects.json)은 만들지 않는다
+redirect_from:
+  json: false
+
 defaults:
   - scope:
       path: ""

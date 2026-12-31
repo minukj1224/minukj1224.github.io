@@ -27,9 +27,11 @@ math: true
 - 제목의 약칭은 목록에 크게 나온다. 약칭이 제목 맨 앞에 있으면(`YOLO-Master: ...`) 괄호 없이 써도 된다.
 - 맨 앞의 인용 블록에서 학회, 저자, 소속, 출판일, 논문과 코드 주소를 읽어 글 머리와 목록에 쓴다.
 - 글의 주제는 태그로 정한다. 태그를 앞에서부터 보면서 `_data/topics.yml`의 `tags`에 처음으로 있는 주제를 쓴다.
+- 영상처리 글의 묶음도 태그로 정한다. `_data/series.yml`의 `tags`에 처음으로 있는 묶음에 들어가고, 묶음 안에서는 날짜 순서로 나온다. 맞는 태그가 없는 글은 맨 끝의 "그 밖의 글"에 들어간다.
 - 수식은 `$$ ... $$`로 쓴다. 문장 안에서도 같다.
 - 소개 절의 첫 번째 번호 목록에는 이 글에서 확인한 내용을 적는다. 글에서는 색이 있는 바탕에 나오고, 홈에는 항목마다 첫 문장이 나온다. 첫 문장은 72자 이내로 쓰고 수식을 넣지 않는다. 그보다 길거나 수식이 있는 문장은 홈에 나오지 않는다.
 - `h2`, `h3` 제목으로 목차를 만든다. 제목 끝의 `(식 3)`, `(Table 2)`는 목차에서 빠진다.
+- 글의 날짜를 바꾸면 주소도 바뀐다. 머리말에 옛 주소를 `redirect_from: /영상처리/2026/01/02/Fourier-Series/`처럼 적으면 옛 주소로 들어와도 새 주소로 넘어간다. 앞뒤의 `/`를 빼지 않는다.
 
 ## 글에 붙는 그림
 
@@ -71,11 +73,12 @@ python3 tools/paper_figure.py cut paper.pdf 4 55,60,556,292 PFT "PFT 전체 구�
 - 첫 화면의 제목과 그 아래 문장은 `_data/profile.yml`의 `headline`과 `lead`에 적는다.
 - 소개 글은 `about.md`에 쓴다. 그 아래의 "경력"은 `_data/profile.yml`의 `career`에 적는다.
 - 위쪽 메뉴는 `_data/navigation.yml`에 적는다. 논문 리뷰에서 펼쳐지는 주제는 `_data/topics.yml`에 적은 순서대로 `group`마다 나오고, 영상처리에서 펼쳐지는 묶음은 `_data/series.yml`에서 읽는다.
-- 영상처리 글을 모은 페이지(`/image-processing/`)에는 글마다 `excerpt`의 첫 문장이 나온다.
+- 영상처리 글을 모은 페이지(`/image-processing/`)에는 글마다 `excerpt`의 첫 문장이 나온다. 앞의 번호는 날짜 순서이다.
+- 글이 없는 묶음은 나오지 않는다. 묶음이 다섯 개를 넘으면 홈에는 묶음마다 네 편씩만 나오고, 모은 페이지의 위쪽에 묶음으로 바로 가는 목록이 생긴다.
 
 ## 그 밖의 그림
 
-홈의 첫 화면은 눈 덮인 언덕의 나무 사진이다. PC에는 `assets/img/cover/wide.webp`, 휴대폰에는 `tall.webp`가 나온다. 영상처리 글의 묶음과 묶음마다 붙는 그림(`assets/img/series`)은 `_data/series.yml`에 적는다.
+홈의 첫 화면은 눈 덮인 언덕의 나무 사진이다. PC에는 `assets/img/cover/wide.webp`, 휴대폰에는 `tall.webp`가 나온다. 영상처리 글의 묶음에는 `assets/img/series/id.webp`(800×500)가 나온다. `id`는 `_data/series.yml`에 적은 것이고, 그림이 없는 묶음은 글자만 나온다.
 
 | 그림 | 만든 방법 |
 | --- | --- |
@@ -116,7 +119,9 @@ python3 tools/paper_figure.py cut paper.pdf 4 55,60,556,292 PFT "PFT 전체 구�
 | `_layouts/series.html` | 영상처리 글 모음 |
 | `_layouts/about.html` | 소개 |
 | `_layouts/dates.html` | 전체 글 |
+| `_layouts/redirect.html` | 날짜를 바꾼 글의 옛 주소에서 새 주소로 넘기는 화면 |
 | `_includes/panel.html` | 메뉴에서 펼쳐지는 목록 |
+| `_includes/ids.html` | 태그를 보고 글마다 주제나 묶음을 정하고 글 수를 세는 부분 |
 | `_includes/meta.html` | 제목과 인용 블록에서 약칭, 학회, 주소를 뽑고 주제와 그림을 정하는 부분 |
 | `_includes/record.html` | 인용 블록에서 저자, 소속, 출판일을 뽑는 부분 |
 | `_includes/notes.html` | 소개 절의 번호 목록에서 홈에 보일 문장을 뽑는 부분 |

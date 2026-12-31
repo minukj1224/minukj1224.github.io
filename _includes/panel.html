@@ -1,19 +1,10 @@
 {%- comment -%}
   위쪽 메뉴에서 펼쳐지는 목록. include panel.html panel="papers" 또는 "series"
-  모든 페이지에 들어가므로 meta.html을 부르지 않고 태그만 보고 주제마다 글을 센다. 주제를 정하는 방법은 meta.html과 같다.
+  모든 페이지에 들어가므로 meta.html을 부르지 않고 ids.html로 태그만 보고 센다. 주제를 정하는 방법은 meta.html과 같다.
 {%- endcomment -%}
 {%- if include.panel == "papers" -%}
   {%- assign p_all = site.posts | where_exp: "p", "p.title contains '[논문리뷰]'" -%}
-  {%- assign p_seen = "" -%}
-  {%- for p_post in site.posts -%}
-    {%- assign p_id = "" -%}
-    {%- for p_tag in p_post.tags -%}
-      {%- for p_t in site.data.topics -%}{%- if p_t.tags contains p_tag -%}{%- assign p_id = p_t.id -%}{%- break -%}{%- endif -%}{%- endfor -%}
-      {%- if p_id != "" -%}{%- break -%}{%- endif -%}
-    {%- endfor -%}
-    {%- capture p_seen -%}{{ p_seen }}{{ p_id }},{%- endcapture -%}
-  {%- endfor -%}
-  {%- assign p_seen = p_seen | split: "," -%}
+  {%- include ids.html posts=site.posts kinds=site.data.topics -%}
   {%- assign p_groups = site.data.topics | where_exp: "t", "t.group" | group_by: "group" %}
             <div class="panel-cols">
               {%- for p_g in p_groups %}
@@ -21,7 +12,7 @@
                 <h2>{{ p_g.name }}</h2>
                 <ul>
                   {%- for p_t in p_g.items -%}
-                  {%- assign p_n = 0 -%}{%- for p_s in p_seen -%}{%- if p_s == p_t.id -%}{%- assign p_n = p_n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+                  {%- capture p_id -%},{{ p_t.id }},{%- endcapture -%}{%- assign p_n = i_text | split: p_id | size | minus: 1 -%}
                   {%- if p_n == 0 -%}{%- continue -%}{%- endif %}
                   <li><a href="{{ '/dates/' | relative_url }}#{{ p_t.id }}">{{ p_t.name }}<small>{{ p_n }}</small></a></li>
                   {%- endfor %}
@@ -31,10 +22,15 @@
             </div>
             <p class="panel-all"><a href="{{ '/dates/' | relative_url }}#papers">리뷰 {{ p_all.size }}편 모두 보기</a><a href="{{ '/architecture/' | relative_url }}">아키텍처 그림 모아 보기</a></p>
 {%- else -%}
-  {%- assign p_old = site.posts | where_exp: "p", "p.title contains '[영상처리 기초]'" %}
+  {%- assign p_old = site.posts | where_exp: "p", "p.title contains '[영상처리 기초]'" -%}
+  {%- assign p_new = site.posts | where_exp: "p", "p.title contains '[영상처리]'" -%}
+  {%- assign p_g = site.data.series | last -%}
+  {%- include ids.html posts=p_new kinds=site.data.series other=p_g.id %}
             <ul class="panel-parts">
-              {%- for p_g in site.data.series %}
-              <li><a href="{{ '/image-processing/' | relative_url }}#{{ p_g.pic }}"><b>{{ p_g.name }}<small>{{ p_g.to | minus: p_g.from | plus: 1 }}</small></b><span>{{ p_g.text }}</span></a></li>
+              {%- for p_g in site.data.series -%}
+              {%- capture p_id -%},{{ p_g.id }},{%- endcapture -%}{%- assign p_n = i_text | split: p_id | size | minus: 1 -%}
+              {%- if p_n == 0 -%}{%- continue -%}{%- endif %}
+              <li><a href="{{ '/image-processing/' | relative_url }}#{{ p_g.id }}"><b>{{ p_g.name }}<small>{{ p_n }}</small></b><span>{{ p_g.text }}</span></a></li>
               {%- endfor %}
               {%- if p_old.size > 0 %}
               <li><a href="{{ '/image-processing/' | relative_url }}#opencv"><b>OpenCV 기초<small>{{ p_old.size }}</small></b><span>밝기, 필터링, 기하 변환, 모폴로지</span></a></li>
