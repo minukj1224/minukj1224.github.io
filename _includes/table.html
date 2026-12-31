@@ -2,6 +2,6 @@
 <ul class="lines">
   {%- for post in include.posts -%}
   {%- include meta.html post=post %}
-  <li><a href="{{ post.url | relative_url }}"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y. %-m. %-d." }}</time><span class="lines-title">{% if m_short != "" %}<b>{{ m_short | escape }}</b> {{ m_full | escape }}{% else %}<b>{{ m_full | escape }}</b>{% endif %}</span><span class="lines-venue">{{ m_venue }}</span></a></li>
+  <li><a href="{{ post.url | relative_url }}"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y. %-m. %-d." }}</time><span class="lines-title">{% if m_short != "" %}<b>{{ m_short | escape }}</b> <span class="name">{{ m_full | escape }}</span>{% else %}<b{% if m_kind == '논문리뷰' %} class="name"{% endif %}>{{ m_full | escape }}</b>{% endif %}</span><span class="lines-venue">{{ m_venue }}</span></a></li>
   {%- endfor %}
 </ul>

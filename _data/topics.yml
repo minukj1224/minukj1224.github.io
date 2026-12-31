@@ -1,50 +1,62 @@
 # 글의 주제 목록.
 # 글에 달린 태그를 앞에서부터 보면서, 아래 tags에 처음으로 들어 있는 항목을 그 글의 주제로 쓴다.
-# 소개 페이지에 나오는 주제별 그림은 assets/img/topics/id.webp이다.
-
-- id: architecture
-  name: Model Architecture
-  tags: [Architecture, Model Architecture, Backbone, Normalization, CNN, MobileNet]
-
-- id: quantization
-  name: Quantization
-  tags: [Quantization, Post-Training Quantization, Quantization-Aware Training, Pruning, Knowledge Distillation, Model Compression]
-
-- id: classification
-  name: Classification
-  tags: [Classification, Image Classification, Representation Learning, Self-Supervised Learning]
+# 홈의 "주제"에는 assets/img/topics/id.webp가 나온다.
+# group은 위쪽 메뉴에서 주제를 묶는 이름이다. 여기에 적은 순서대로 메뉴와 목록에 나온다.
 
 - id: object-detection
   name: Object Detection
+  group: 인식
   tags: [Object Detection, Detection, EfficientDet Model]
-
-- id: segmentation
-  name: Segmentation
-  tags: [Segmentation, Semantic Segmentation, Instance Segmentation, Panoptic Segmentation]
 
 - id: anomaly-detection
   name: Anomaly Detection
+  group: 인식
   tags: [Anomaly Detection]
+
+- id: segmentation
+  name: Segmentation
+  group: 인식
+  tags: [Segmentation, Semantic Segmentation, Instance Segmentation, Panoptic Segmentation]
+
+- id: classification
+  name: Classification
+  group: 인식
+  tags: [Classification, Image Classification, Representation Learning, Self-Supervised Learning]
 
 - id: ocr
   name: OCR
+  group: 인식
   tags: [OCR, Scene Text Recognition, Scene Text Detection, Document]
+
+- id: restoration
+  name: Image Restoration
+  group: 복원과 생성
+  tags: [Image Restoration, Deblurring, Denoising, Deraining, Dehazing]
 
 - id: super-resolution
   name: Super-Resolution
+  group: 복원과 생성
   tags: [Super-Resolution, Image Super-Resolution]
 
 - id: enhancement
   name: Image Enhancement
+  group: 복원과 생성
   tags: [Image Enhancement, Low-Light Enhancement]
-
-- id: restoration
-  name: Image Restoration
-  tags: [Image Restoration, Deblurring, Denoising, Deraining, Dehazing]
 
 - id: generation
   name: Image Generation
+  group: 복원과 생성
   tags: [Image Generation, Diffusion Model]
+
+- id: quantization
+  name: Quantization
+  group: 모델 설계와 경량화
+  tags: [Quantization, Post-Training Quantization, Quantization-Aware Training, Pruning, Knowledge Distillation, Model Compression]
+
+- id: architecture
+  name: Model Architecture
+  group: 모델 설계와 경량화
+  tags: [Architecture, Model Architecture, Backbone, Normalization, CNN, MobileNet]
 
 - id: image-processing
   name: Image Processing

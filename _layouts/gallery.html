@@ -1,0 +1,37 @@
+---
+layout: default
+---
+{%- comment -%} 리뷰한 논문의 아키텍처 그림을 한 화면에 모은다. 그림을 누르면 크게 보고 옆 그림으로 넘긴다. {%- endcomment -%}
+{%- assign papers = site.posts | where_exp: "p", "p.title contains '[논문리뷰]'" -%}
+{%- assign seen = "" -%}{%- assign count = 0 -%}
+{%- capture tiles -%}
+{%- for post in papers -%}
+  {%- include meta.html post=post -%}
+  {%- unless m_fig -%}{%- continue -%}{%- endunless -%}
+  {%- assign count = count | plus: 1 -%}
+  {%- capture seen -%}{{ seen }}{{ m_topic.id }},{%- endcapture -%}
+  {%- if m_short != "" -%}{%- assign g_name = m_short -%}{%- else -%}{%- assign g_name = m_full -%}{%- endif %}
+  <li data-topic="{{ m_topic.id }}">
+    <a class="tile" href="{{ '/assets/img/figures/' | relative_url }}{{ m_key }}.webp" data-zoom data-w="{{ m_fig.width }}" data-h="{{ m_fig.height }}" data-name="{{ g_name | escape }}" data-text="{{ m_fig.text | escape }}{% if m_fig.from %} (논문 {{ m_fig.from }}){% elsif m_fig.note %} ({{ m_fig.note | escape }}){% endif %}" data-post="{{ post.url | relative_url }}" aria-label="{{ g_name | escape }} 그림 크게 보기">{% include figure.html %}</a>
+    <p class="tile-name"><a href="{{ post.url | relative_url }}"><b{% if m_short == "" %} class="name"{% endif %}>{{ g_name | escape }}</b>{% if m_short != "" %}<span class="sr">: {{ m_full | escape }}</span>{% endif %}</a><span>{{ m_venue | split: " (" | first }}</span></p>
+  </li>
+{%- endfor -%}
+{%- endcapture -%}
+{%- assign seen = seen | split: "," -%}
+<div class="wrap wall-wrap page">
+  <header class="page-head">
+    <h1>{{ page.title }}</h1>
+    <p>리뷰한 논문 {{ count }}편의 아키텍처 그림입니다. 구조 그림이 없는 논문은 제안 방법을 나타내는 그림을 넣었습니다. 그림을 누르면 크게 볼 수 있습니다.</p>
+  </header>
+  <div class="topics" role="group" aria-label="주제로 거르기">
+    <button type="button" data-topic="" aria-pressed="true"><span>전체</span><small>{{ count }}</small></button>
+    {%- for t in site.data.topics %}
+    {%- assign n = 0 -%}{%- for s in seen -%}{%- if s == t.id -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+    {%- if n > 0 %}
+    <button type="button" data-topic="{{ t.id }}" aria-pressed="false"><span>{{ t.name }}</span><small>{{ n }}</small></button>
+    {%- endif -%}
+    {%- endfor %}
+  </div>
+  <ul class="wall">{{ tiles }}
+  </ul>
+</div>

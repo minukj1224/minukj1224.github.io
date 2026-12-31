@@ -1,0 +1,10 @@
+{%- comment -%} 그림이 위에 놓이는 글 하나. include card.html post=post {%- endcomment -%}
+{%- include meta.html post=include.post -%}
+{%- assign card_url = include.post.url | relative_url -%}
+<article class="card">
+  {% if m_fig %}<a class="tile" href="{{ card_url }}" tabindex="-1" aria-hidden="true">{% include figure.html %}</a>{% endif %}
+  <h3><a href="{{ card_url }}">{% if m_short != "" %}<b>{{ m_short | escape }}</b><span class="sr">: </span><span class="name">{{ m_full | escape }}</span>{% else %}<b class="solo{% if m_kind == '논문리뷰' %} name{% endif %}">{{ m_full | escape }}</b>{% endif %}</a></h3>
+  {%- if m_kind == "논문리뷰" %}
+  <p class="by">{% if m_venue != "" %}<b>{{ m_venue | split: " (" | first }}</b>{% endif %}<span>{{ m_topic.name }}</span></p>
+  {%- endif %}
+</article>

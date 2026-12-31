@@ -1,73 +1,81 @@
 ---
 layout: default
 ---
-{%- comment -%} 주제별 글 수를 센다 {%- endcomment -%}
-{%- assign seen = "" -%}
-{%- for post in site.posts -%}
-  {%- include meta.html post=post -%}
-  {%- capture seen -%}{{ seen }}{{ m_topic.id }},{%- endcapture -%}
-{%- endfor -%}
-{%- assign seen = seen | split: "," -%}
+{%- assign papers = site.posts | where_exp: "p", "p.title contains '[논문리뷰]'" -%}
+{%- assign series = site.posts | where_exp: "p", "p.title contains '[영상처리]'" | reverse -%}
 
-<section class="hero">
-  <div class="wrap hero-text">
-    <h1>{{ page.heading | default: site.tagline }}</h1>
-    <p>{{ site.description }}</p>
+<section class="cover" aria-labelledby="h-site">
+  <picture class="cover-pic">
+    <source media="(max-width: 640px)" srcset="{{ '/assets/img/cover/tall.webp' | relative_url }}" width="1290" height="2170">
+    <img src="{{ '/assets/img/cover/wide.webp' | relative_url }}" width="2500" height="1740" alt="눈 덮인 언덕에 나무 한 그루가 서 있는 사진" fetchpriority="high">
+  </picture>
+  <div class="wrap cover-text">
+    <h1 id="h-site">{% for l in site.data.profile.headline %}<span>{{ l }}</span> {% endfor %}</h1>
+    <p>{% for l in site.data.profile.lead %}<span>{{ l }}</span> {% endfor %}</p>
   </div>
-  <div class="panes">
-    <figure class="pane photo">
-      <div class="im"><div class="pic"><img src="{{ '/assets/img/hero/photo.webp' | relative_url }}" width="2601" height="1040" alt="눈 덮인 언덕에 나무 한 그루가 서 있는 사진. 나무에 검출 상자가 그려져 있다" fetchpriority="high"><span class="box" aria-hidden="true"><i>tree 0.80</i></span></div></div>
-      <figcaption><b><a href="#object-detection">Detection</a></b> YOLOE-11L</figcaption>
-    </figure>
-    {%- for h in site.data.hero %}
-    <figure class="pane" style="--i:{{ forloop.index }}">
-      <div class="im"><div class="pic"><img src="{{ '/assets/img/hero/' | relative_url }}{{ h.file }}.webp" width="860" height="1040" alt="{{ h.alt }}"><img class="in" src="{{ '/assets/img/hero/input.webp' | relative_url }}" width="860" height="1040" alt=""></div></div>
-      <figcaption><b>{% if h.topic and seen contains h.topic %}<a href="#{{ h.topic }}">{{ h.name }}</a>{% else %}{{ h.name }}{% endif %}</b> {{ h.model }}</figcaption>
-    </figure>
-    {%- endfor %}
-  </div>
-  <p class="wrap hero-note"><span>사진 한 장을 여섯 가지 방법으로 처리한 결과입니다.</span> <span>그림 위에서 좌우로 움직이면 원본과 비교할 수 있습니다.</span></p>
 </section>
-<script>
-  (function (h) {
-    var go = function () {
-      if (h.classList.contains('go')) return;
-      h.classList.add('go');
-      setTimeout(function () { h.classList.add('done'); }, 2200);
-    };
-    setTimeout(go, 2500);
-    Promise.all([].map.call(h.querySelectorAll('img'), function (i) { return i.decode().catch(function () {}); })).then(go);
-  })(document.querySelector('.hero'));
-</script>
 
-<div class="wrap index">
-  <aside class="side">
-    <form class="find" role="search">
-      <label class="sr" for="q">글 검색</label>
-      <input id="q" type="search" placeholder="모델, 제목, 태그 검색" autocomplete="off">
-      <kbd aria-hidden="true">/</kbd>
-    </form>
-    <div class="topics" role="group" aria-label="주제로 거르기">
-      <button type="button" data-topic="" aria-pressed="true"><span>전체</span><small>{{ site.posts.size }}</small></button>
-      {%- for t in site.data.topics %}
-      {%- assign n = 0 -%}
-      {%- for s in seen -%}{%- if s == t.id -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor %}
-      <button type="button" data-topic="{{ t.id }}" aria-pressed="false"{% if n == 0 %} disabled{% endif %}><span>{{ t.name }}</span><small>{{ n }}</small></button>
+<section class="latest wrap" aria-labelledby="h-latest">
+  <div class="sec-head"><h2 id="h-latest">최신 논문 리뷰</h2><a href="{{ '/dates/' | relative_url }}#papers">{{ papers.size }}편 모두 보기</a></div>
+  <ul class="notes">
+    {%- for post in papers limit: 6 %}
+    {%- include meta.html post=post -%}
+    {%- include notes.html post=post limit=2 %}
+    <li>
+      {% if m_fig %}<a class="tile" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include figure.html %}</a>{% endif %}
+      <div class="notes-title">
+        <h3><a href="{{ post.url | relative_url }}">{% if m_short != "" %}<b>{{ m_short | escape }}</b><span class="sr">: </span><span class="name">{{ m_full | escape }}</span>{% else %}<b class="solo name">{{ m_full | escape }}</b>{% endif %}</a></h3>
+        <p class="by">{% if m_venue != "" %}<b>{{ m_venue | split: " (" | first }}</b>{% endif %}<span>{{ m_topic.name }}</span></p>
+      </div>
+      {% if n_items != "" %}<ul>{{ n_items }}</ul>{% else %}<p class="notes-text">{{ m_text }}</p>{% endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+
+{%- comment -%} 주제마다 글을 센다. 메뉴와 전체 글에 나오는 수와 같다. {%- endcomment -%}
+{%- capture ids -%}{%- for post in site.posts -%}{%- include meta.html post=post -%}{{ m_topic.id }},{%- endfor -%}{%- endcapture -%}
+{%- assign ids = ids | split: "," %}
+<section class="topics-home wrap" aria-labelledby="h-topic">
+  <div class="sec-head"><h2 id="h-topic">주제</h2></div>
+  <ul class="kinds">
+    {%- for t in site.data.topics -%}
+      {%- unless t.group -%}{%- continue -%}{%- endunless -%}
+      {%- assign n = 0 -%}{%- for id in ids -%}{%- if id == t.id -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+      {%- if n == 0 -%}{%- continue -%}{%- endif %}
+    <li><a href="{{ '/dates/' | relative_url }}#{{ t.id }}"><span class="tile"><img src="{{ '/assets/img/topics/' | relative_url }}{{ t.id }}.webp" width="640" height="480" alt="" loading="lazy" decoding="async"></span><b>{{ t.name }}</b><small>{{ n }}편</small></a></li>
+    {%- endfor %}
+    <li><a class="all" href="{{ '/dates/' | relative_url }}#papers"><span class="tile"><b>{{ papers.size }}편</b><span>논문 리뷰 모두 보기</span></span></a></li>
+  </ul>
+</section>
+
+{%- if series.size > 0 %}
+<section class="series" aria-labelledby="h-series">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="h-series">영상처리</h2><a href="{{ '/image-processing/' | relative_url }}">{{ series.size }}편 모두 보기</a><p>푸리에 급수부터 Hough 변환까지, 식을 유도하고 사진으로 확인했습니다.</p></div>
+    <div class="groups">
+      {%- for g in site.data.series %}
+      {%- assign off = g.from | minus: 1 -%}{%- assign lim = g.to | minus: off %}
+      <section class="group">
+        <img src="{{ '/assets/img/series/' | relative_url }}{{ g.pic }}.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
+        <h3>{{ g.name }}</h3>
+        <ol start="{{ g.from }}">
+          {%- for post in series offset: off limit: lim -%}{%- include meta.html post=post %}
+          <li><a href="{{ post.url | relative_url }}">{{ m_full }}</a></li>
+          {%- endfor %}
+        </ol>
+      </section>
       {%- endfor %}
     </div>
-    <div class="venues">
-      <label class="sr" for="venue">학회로 거르기</label>
-      <select id="venue"><option value="">모든 학회</option></select>
-    </div>
-  </aside>
-  <section class="list">
-    <h2 class="sr">글 목록</h2>
-    <p class="list-info" role="status" hidden></p>
-    {%- for post in site.posts %}
-    {% include row.html post=post %}
-    {%- endfor %}
-    <p class="none" hidden>조건에 맞는 글이 없습니다. <button type="button" data-reset>조건 지우기</button></p>
-    <button class="more" type="button" hidden>더 보기</button>
-  </section>
-</div>
-<script src="{{ '/assets/js/home.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  </div>
+</section>
+{%- endif %}
+
+<section class="me wrap" aria-label="소개">
+  <img src="{{ '/assets/img/cat.webp' | relative_url }}" width="960" height="960" alt="책상 위 모니터 앞에 앉아 있는 흰 고양이" loading="lazy" decoding="async">
+  <div>
+    <h2>{{ site.author.name }}</h2>
+    <p>리뷰마다 핵심 수식의 유도 과정을 적고, 공개 코드가 논문의 설명과 다른 부분을 확인합니다. 실험 결과는 표로 옮기고, 현업에 적용할 때 확인할 점을 마지막에 정리합니다.</p>
+    <p class="acts"><a class="btn" href="{{ '/about/' | relative_url }}">소개</a><a class="btn" href="{{ site.author.url }}">{% include icon.html i="github" %}GitHub</a></p>
+  </div>
+</section>

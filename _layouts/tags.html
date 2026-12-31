@@ -12,7 +12,7 @@ layout: default
     <li><a href="#{{ g[0] | slugify }}">{{ g[0] }}<small>{{ i }}</small></a></li>
     {%- endif -%}{%- endfor -%}{%- endfor %}
   </ul>
-  <div class="groups">
+  <div class="tag-groups">
     {%- for i in (1..max) reversed -%}{%- for g in groups -%}{%- if g[1].size == i %}
     <section id="{{ g[0] | slugify }}">
       <h2>{{ g[0] }}</h2>

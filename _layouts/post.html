@@ -30,75 +30,82 @@ layout: default
     {%- endunless -%}
   {%- endif -%}
 {%- endfor -%}
+{%- comment -%} 소개 절에 나오는 첫 번째 번호 목록은 이 글에서 확인한 내용이라 따로 보이게 한다 {%- endcomment -%}
+{%- assign parts = body | split: "<h2" -%}
+{%- if record != "" and parts.size > 2 and parts[1] contains "<ol>" -%}
+  {%- assign body = body | replace_first: "<ol>", '<ol class="points">' -%}
+{%- endif -%}
 {%- assign body = body | remove: "<p></p>" | replace: "<table>", '<div class="scroll" tabindex="0"><table>' | replace: "</table>", "</table></div>" | replace: "<img ", '<img loading="lazy" ' -%}
 {%- capture toc -%}{%- include toc.html html=body -%}{%- endcapture -%}
+{%- include record.html html=record -%}
 
-{%- assign shape = "" -%}
-{%- if m_fig -%}
-  {%- assign ratio = m_fig.width | times: 1.0 | divided_by: m_fig.height | round: 3 -%}
-  {%- if ratio >= 3 -%}{%- assign shape = " wide" -%}{%- endif -%}
-{%- else -%}
-  {%- assign shape = " bare" -%}
-{%- endif -%}
-{%- if record == "" -%}{%- capture shape -%}{{ shape }} short{%- endcapture -%}{%- endif -%}
+{%- comment -%} 같은 종류의 글을 날짜 순서로 모으고 이 글의 위치를 찾는다 {%- endcomment -%}
+{%- capture mark -%}[{{ m_kind }}]{%- endcapture -%}
+{%- assign peers = site.posts | where_exp: "p", "p.title contains mark" | reverse -%}
+{%- assign at = 0 -%}
+{%- for p in peers -%}{%- if p.url == page.url -%}{%- assign at = forloop.index0 -%}{%- break -%}{%- endif -%}{%- endfor -%}
+{%- assign prev = nil -%}{%- assign next = nil -%}
+{%- if at > 0 -%}{%- assign i = at | minus: 1 -%}{%- assign prev = peers[i] -%}{%- endif -%}
+{%- assign i = at | plus: 1 -%}
+{%- if i < peers.size -%}{%- assign next = peers[i] -%}{%- endif -%}
 
-<article class="post">
-  <header class="post-head {{ shape | strip }}">
-    <div class="wrap head-grid">
-      <div class="post-title">
-        <p class="post-kind">
-          {%- if m_topic %}<a class="topic" href="{{ '/' | relative_url }}#{{ m_topic.id }}">{{ m_topic.name }}</a>{% elsif m_kind != "" %}{{ m_kind }}{% endif %}
-          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time>
-        </p>
-        <h1>{% if m_short != "" %}<b>{{ m_short | escape }}</b><span class="sr">: </span><span>{{ m_full | escape }}</span>{% else %}<b class="ko">{{ m_full | escape }}</b>{% endif %}</h1>
-      </div>
-      {%- if m_fig %}
-      <figure class="post-fig{% if m_fig.from or m_fig.note %} paper{% endif %}">
-        {%- assign src = "/assets/img/figures/" | append: m_key | append: ".webp" | relative_url %}
-        <a class="plate" href="{{ src }}" style="--r: {{ ratio }}; --n: {{ m_fig.width }}"><img src="{{ src }}" width="{{ m_fig.width }}" height="{{ m_fig.height }}" alt="{{ m_fig.text | escape }}" fetchpriority="high"></a>
-        <figcaption><span>{{ m_fig.text }}
-          {%- if m_fig.note %} ({{ m_fig.note }})
-          {%- elsif m_fig.from and m_paper != "" %} (<a href="{{ m_paper }}">논문 {{ m_fig.from }}</a>)
-          {%- elsif m_fig.from %} (논문 {{ m_fig.from }})
-          {%- endif %}</span></figcaption>
-      </figure>
-      {%- endif %}
-      {%- if record != "" %}
-      <dl class="record">
-        <div><dt>{% if m_venue contains "Proceedings of the IEEE" or m_venue contains "Transactions" or m_venue contains "Journal" %}학술지{% else %}학회{% endif %}</dt><dd>{{ m_venue }}</dd></div>
-        {%- assign lines = record | split: "<br />" -%}
-        {%- for line in lines offset: 1 -%}
-          {%- assign k = line | strip_html | strip_newlines | strip | split: ": " | first -%}
-          {%- capture kk -%}{{ k }}: {% endcapture -%}
-          {%- assign val = line | strip_html | strip_newlines | strip | remove_first: kk %}
-        <div><dt>{{ k }}</dt><dd>{{ val }}</dd></div>
-        {%- endfor %}
-        {%- if m_paper != "" %}
-        <div><dt>논문</dt><dd><a href="{{ m_paper }}">{% if m_paper contains "arxiv.org/abs/" %}arXiv {{ m_paper | split: "/abs/" | last }}{% else %}{{ m_paper | remove_first: "https://" | remove_first: "http://" | remove_first: "www." | split: "/" | first }}{% endif %}</a></dd></div>
-        {%- endif %}
-        {%- if m_code != "" %}
-        <div><dt>코드</dt><dd><a href="{{ m_code }}">{{ m_code | split: "github.com/" | last }}</a></dd></div>
-        {%- endif %}
-      </dl>
-      {%- endif %}
-    </div>
+{%- assign ratio = 2 -%}
+{%- if m_fig -%}{%- assign ratio = m_fig.width | times: 1.0 | divided_by: m_fig.height | round: 3 -%}{%- endif -%}
+
+<article class="post{% if m_kind != '논문리뷰' %} note{% endif %}">
+  <header class="head wrap">
+    <p class="crumb">
+      {%- if m_venue != "" %}<b>{{ m_venue }}</b>{% endif %}
+      {%- if m_topic and m_kind == "논문리뷰" %}<a href="{{ '/dates/' | relative_url }}#{{ m_topic.id }}">{{ m_topic.name }}</a>{% endif %}
+      {%- if m_kind != "논문리뷰" and m_kind != "" %}<a href="{{ '/image-processing/' | relative_url }}{% if m_kind == "영상처리 기초" %}#opencv{% endif %}">{{ m_kind }}</a>{% endif %}
+      {%- if m_kind == "영상처리" %}<span>{{ peers.size }}편 중 {{ at | plus: 1 }}번째</span>{% endif %}
+    </p>
+    <h1>{{ m_full | escape }}{% if m_short != "" %} <span class="abbr">({{ m_short | escape }})</span>{% endif %}</h1>
+    {%- if m_text != "" and m_kind == "논문리뷰" %}
+    <p class="lede">{{ m_text }}</p>
+    {%- endif %}
+    {%- if r_authors != "" %}
+    <p class="authors">{{ r_authors }}</p>
+    {%- if r_affil != "" %}<p class="affil">{{ r_affil }}</p>{% endif %}
+    {%- endif %}
+    {%- if m_paper != "" or m_code != "" %}
+    <p class="acts">
+      {%- if m_paper != "" %}<a class="btn" href="{{ m_paper }}">{% include icon.html i="paper" %}{% if m_paper contains "arxiv.org" %}arXiv{% else %}논문{% endif %}</a>{% endif %}
+      {%- if m_code != "" %}<a class="btn" href="{{ m_code }}">{% include icon.html i="github" %}코드</a>{% endif %}
+    </p>
+    {%- endif %}
   </header>
 
-  <div class="wrap post-grid">
+  {%- if m_fig %}
+  {%- assign src = "/assets/img/figures/" | append: m_key | append: ".webp" | relative_url %}
+  <figure class="teaser wrap" style="--r: {{ ratio }}">
+    <a class="plate" href="{{ src }}" data-zoom data-w="{{ m_fig.width }}" data-h="{{ m_fig.height }}" data-text="{{ m_fig.text | escape }}"><img src="{{ src }}" width="{{ m_fig.width }}" height="{{ m_fig.height }}" alt="{{ m_fig.text | escape }}" fetchpriority="high"></a>
+    <figcaption>{{ m_fig.text }}
+      {%- if m_fig.note %} ({{ m_fig.note }})
+      {%- elsif m_fig.from and m_paper != "" %} (<a href="{{ m_paper }}">논문 {{ m_fig.from }}</a>)
+      {%- elsif m_fig.from %} (논문 {{ m_fig.from }})
+      {%- endif %}</figcaption>
+  </figure>
+  {%- endif %}
+
+  <div class="wrap cols">
     {%- if toc contains "<li" %}
-    <aside class="post-side">
+    <aside class="side">
       <details class="toc" open>
-        <summary>목차</summary>
+        <summary><b>목차</b><span class="toc-now" aria-hidden="true"></span>{% include icon.html i="down" %}</summary>
         <nav aria-label="목차"><ol>{{ toc }}</ol></nav>
       </details>
       <script>if (matchMedia('(max-width: 1100px)').matches) document.querySelector('.toc').open = false;</script>
     </aside>
     {%- endif %}
-
+    <dl class="facts">
+      {%- if r_pub != "" %}<div><dt>출판일</dt><dd>{{ r_pub }}</dd></div>{% endif %}
+      {%- if r_basis != "" %}<div><dt>리뷰 기준</dt><dd>{{ r_basis }}</dd></div>{% endif %}
+      <div><dt>작성일</dt><dd><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time></dd></div>
+    </dl>
     <div class="prose">
 {{ body }}
     </div>
-
     <footer class="post-foot">
       {%- if page.tags.size > 0 %}
       <ul class="tags" aria-label="태그">
@@ -108,38 +115,53 @@ layout: default
       </ul>
       {%- endif %}
       <nav class="turn" aria-label="이전 글과 다음 글">
-        {%- if page.previous %}
-        <a href="{{ page.previous.url | relative_url }}"><small>이전 글</small>{% include meta.html post=page.previous %}<b>{% if m_short != "" %}{{ m_short }}{% else %}{{ m_full }}{% endif %}</b></a>
+        {%- if prev %}
+        <a href="{{ prev.url | relative_url }}"><small>이전 글</small>{% include meta.html post=prev %}<b>{% if m_short != "" %}{{ m_short }}{% else %}{{ m_full }}{% endif %}</b></a>
         {%- endif %}
-        {%- if page.next %}
-        <a class="next" href="{{ page.next.url | relative_url }}"><small>다음 글</small>{% include meta.html post=page.next %}<b>{% if m_short != "" %}{{ m_short }}{% else %}{{ m_full }}{% endif %}</b></a>
+        {%- if next %}
+        <a class="next" href="{{ next.url | relative_url }}"><small>다음 글</small>{% include meta.html post=next %}<b>{% if m_short != "" %}{{ m_short }}{% else %}{{ m_full }}{% endif %}</b></a>
         {%- endif %}
       </nav>
     </footer>
   </div>
 </article>
 
-{%- comment -%} 같은 주제의 글 {%- endcomment -%}
+{%- comment -%} 논문 리뷰에는 같은 주제의 글을, 영상처리 글에는 뒤에 이어지는 글을 보여 준다 {%- endcomment -%}
 {%- include meta.html post=page -%}
 {%- assign here = m_topic -%}
+{%- assign in_series = false -%}{%- if m_kind == "영상처리" -%}{%- assign in_series = true -%}{%- endif -%}
 {%- capture same -%}
-  {%- assign n = 0 -%}
-  {%- for post in site.posts -%}
-    {%- if post.url == page.url -%}{%- continue -%}{%- endif -%}
-    {%- assign hit = false -%}
-    {%- for tag in post.tags -%}{%- if here.tags contains tag -%}{%- assign hit = true -%}{%- break -%}{%- endif -%}{%- endfor -%}
-    {%- unless hit -%}{%- continue -%}{%- endunless -%}
-    {%- include meta.html post=post -%}
-    {%- if m_topic.id != here.id -%}{%- continue -%}{%- endif -%}
-    {%- assign n = n | plus: 1 %}
-<li><a href="{{ post.url | relative_url }}">{% include figure.html %}<span class="same-main"><b>{% if m_short != "" %}{{ m_short | escape }}{% else %}{{ m_full | escape }}{% endif %}</b>{% if m_short != "" %}{{ m_full | escape }}{% endif %}</span></a></li>
-    {%- if n == 3 -%}{%- break -%}{%- endif -%}
-  {%- endfor -%}
+  {%- if in_series -%}
+    {%- assign off = at | plus: 1 -%}{%- assign rest = off | plus: 3 | minus: peers.size -%}
+    {%- for post in peers offset: off limit: 3 %}
+    {% include card.html post=post %}
+    {%- endfor -%}
+    {%- if rest > 0 -%}
+      {%- assign off = at | minus: rest -%}
+      {%- for post in peers offset: off limit: rest %}
+    {% include card.html post=post %}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- else -%}
+    {%- assign n = 0 -%}
+    {%- for post in site.posts -%}
+      {%- if post.url == page.url -%}{%- continue -%}{%- endif -%}
+      {%- assign hit = false -%}
+      {%- for tag in post.tags -%}{%- if here.tags contains tag -%}{%- assign hit = true -%}{%- break -%}{%- endif -%}{%- endfor -%}
+      {%- unless hit -%}{%- continue -%}{%- endunless -%}
+      {%- include meta.html post=post -%}
+      {%- if m_topic.id != here.id -%}{%- continue -%}{%- endif -%}
+      {%- assign n = n | plus: 1 %}
+    {% include card.html post=post %}
+      {%- if n == 3 -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
 {%- endcapture -%}
-{%- if here and same contains "<li" %}
-<aside class="same wrap">
-  <h2>{{ here.name }}의 다른 글</h2>
-  <ul>{{ same }}</ul>
+{%- if here and same contains "<article" %}
+<aside class="same">
+  <div class="wrap">
+    <div class="sec-head"><h2>{% if in_series %}영상처리{% else %}같은 주제의 글{% endif %}</h2><a href="{% if in_series %}{{ '/image-processing/' | relative_url }}{% else %}{{ '/dates/' | relative_url }}#{{ here.id }}{% endif %}">{% if in_series %}{{ peers.size }}편 모두 보기{% else %}{{ here.name }} 모두 보기{% endif %}</a></div>
+    <div class="cards">{{ same }}</div>
+  </div>
 </aside>
 {%- endif %}
-

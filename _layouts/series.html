@@ -1,0 +1,43 @@
+---
+layout: default
+---
+{%- comment -%} 영상처리 글을 묶음마다 순서대로 보여 준다. 묶음은 _data/series.yml에 있다. {%- endcomment -%}
+{%- assign series = site.posts | where_exp: "p", "p.title contains '[영상처리]'" | reverse -%}
+{%- assign basics = site.posts | where_exp: "p", "p.title contains '[영상처리 기초]'" | reverse -%}
+<div class="wrap page course">
+  <header class="page-head">
+    <h1>{{ page.title }}</h1>
+    <p>푸리에 급수부터 Hough 변환까지, 식을 유도하고 사진으로 확인한 글 {{ series.size }}편입니다. 처음부터 순서대로 읽을 수 있게 묶었습니다.</p>
+  </header>
+  {%- for g in site.data.series %}
+  {%- assign off = g.from | minus: 1 -%}{%- assign lim = g.to | minus: off %}
+  <section class="part" id="{{ g.pic }}">
+    <div class="part-head">
+      <img src="{{ '/assets/img/series/' | relative_url }}{{ g.pic }}.webp" width="800" height="500" alt=""{% unless forloop.first %} loading="lazy"{% endunless %} decoding="async">
+      <h2>{{ g.name }}</h2>
+      <p>{{ g.text }}</p>
+    </div>
+    <ol start="{{ g.from }}">
+      {%- for post in series offset: off limit: lim -%}
+      {%- include meta.html post=post -%}
+      {%- assign line = m_text | split: "다. " | first -%}{%- if line.size < m_text.size -%}{%- assign line = line | append: "다." -%}{%- endif %}
+      <li><a href="{{ post.url | relative_url }}"><b>{{ m_full | escape }}</b><span>{{ line }}</span></a></li>
+      {%- endfor %}
+    </ol>
+  </section>
+  {%- endfor %}
+  {%- if basics.size > 0 %}
+  <section class="part" id="opencv">
+    <div class="part-head">
+      <h2>OpenCV 기초</h2>
+      <p>밝기, 필터링, 기하 변환, 모폴로지</p>
+    </div>
+    <ol>
+      {%- for post in basics -%}
+      {%- include meta.html post=post %}
+      <li><a href="{{ post.url | relative_url }}"><b>{{ m_full | escape }}</b><span>{{ m_text }}</span></a></li>
+      {%- endfor %}
+    </ol>
+  </section>
+  {%- endif %}
+</div>

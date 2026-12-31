@@ -4,6 +4,10 @@
     startup: {
       pageReady: function () {
         return MathJax.startup.defaultPageReady().then(function () {
+          // 글보다 긴 수식은 그래프처럼 오른쪽으로 넓게 쓴다
+          document.querySelectorAll('.prose > mjx-container[display="true"], .prose > p > mjx-container[display="true"]').forEach(function (m) {
+            if (m.scrollWidth > m.clientWidth + 1) m.classList.add('long');
+          });
           // 수식 뒤에 붙는 조사나 문장부호가 다음 줄로 떨어지지 않게 묶는다
           document.querySelectorAll('.prose mjx-container:not([display="true"])').forEach(function (m) {
             var room = m.closest('p, li, td, th, h2, h3, h4, blockquote, div').clientWidth;

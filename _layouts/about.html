@@ -1,34 +1,23 @@
 ---
 layout: default
 ---
-{%- assign seen = "" -%}
-{%- for post in site.posts -%}
-  {%- include meta.html post=post -%}
-  {%- capture seen -%}{{ seen }}{{ m_topic.id }},{%- endcapture -%}
-{%- endfor -%}
-{%- assign seen = seen | split: "," -%}
-<article class="wrap page about">
-  <div class="about-head">
-    <div>
-      <h1>{{ page.title }}</h1>
+{%- assign nb_name = site.author.name | replace: " ", "&nbsp;" -%}
+<div class="wrap page">
+  <article class="about">
+    <h1>{% for l in page.headline %}<span>{{ l | replace: site.author.name, nb_name }}</span> {% endfor %}</h1>
+    <img class="about-pic" src="{{ '/assets/img/cat.webp' | relative_url }}" width="960" height="960" alt="책상 위 모니터 앞에 앉아 있는 흰 고양이">
+    <div class="about-text">
       <div class="prose">
 {{ content }}
       </div>
-      <section class="about-contact">
-        <h2>연락처</h2>
-        <p>글에서 틀린 부분이나 궁금한 점이 있으면 <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>으로 알려 주세요. GitHub 계정은 <a href="{{ site.author.url }}">{{ site.author.url | split: "/" | last }}</a>입니다.</p>
-      </section>
+      <h2>경력</h2>
+      <dl class="career">
+        {%- for c in site.data.profile.career %}
+        <div><dt>{{ c.name }}</dt><dd>{{ c.text }}</dd></div>
+        {%- endfor %}
+      </dl>
+      <h2>연락처</h2>
+      <p>글에서 틀린 부분이나 궁금한 점이 있으면 <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>으로 알려 주세요. GitHub 계정은 <a href="{{ site.author.url }}">{{ site.author.url | split: "/" | last }}</a>입니다.</p>
     </div>
-    <img class="about-pic" src="{{ '/assets/img/cat.webp' | relative_url }}" width="960" height="960" alt="책상 위 모니터 앞에 앉아 있는 흰 고양이">
-  </div>
-  <section class="about-topics">
-    <h2>다루는 주제</h2>
-    <ul class="figures">
-      {%- for t in site.data.topics -%}
-      {%- assign n = 0 -%}
-      {%- for s in seen -%}{%- if s == t.id -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor %}
-      <li>{% if n > 0 %}<a href="{{ '/' | relative_url }}#{{ t.id }}">{% else %}<div>{% endif %}<img src="{{ '/assets/img/topics/' | relative_url }}{{ t.id }}.webp" width="480" height="360" alt="" loading="lazy" decoding="async"><b>{{ t.name }}</b><small>{% if n > 0 %}{{ n }}편{% else %}준비 중{% endif %}</small>{% if n > 0 %}</a>{% else %}</div>{% endif %}</li>
-      {%- endfor %}
-    </ul>
-  </section>
-</article>
+  </article>
+</div>

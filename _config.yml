@@ -1,7 +1,7 @@
 # 사이트
 title: Jeong Minuk
-tagline: 영상처리와 컴퓨터비전 논문 리뷰
-description: Vision AI 개발자 Jeong Minuk이 CVPR, ICCV, NeurIPS 등에 발표된 논문을 읽고 수식 유도와 공개 코드 분석을 함께 정리합니다.
+tagline: Vision AI 개발자
+description: 논문을 읽고, 수식을 풀고, 직접 구현한 기록. Vision AI 개발자 Jeong Minuk이 컴퓨터비전 논문 리뷰와 영상처리 글을 올립니다.
 url: https://minukj1224.github.io
 lang: ko
 locale: ko_KR

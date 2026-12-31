@@ -1,6 +1,9 @@
-- title: 태그
-  url: /tags/
-- title: 전체 목록
-  url: /dates/
+# 위쪽 메뉴. panel이 있으면 아래로 펼쳐지는 목록이 붙는다 (_includes/panel.html).
+- title: 논문 리뷰
+  url: /dates/#papers
+  panel: papers
+- title: 영상처리
+  url: /image-processing/
+  panel: series
 - title: 소개
   url: /about/

@@ -1,0 +1,4 @@
+---
+layout: null
+---
+[{% for post in site.posts %}{% include meta.html post=post %}{"u":{{ post.url | relative_url | jsonify }},"s":{{ m_short | jsonify }},"f":{{ m_full | jsonify }},"v":{{ m_venue | jsonify }},"t":{{ m_topic.name | jsonify }},"k":{{ m_kind | jsonify }},"g":{{ post.tags | join: " " | jsonify }},"d":"{{ post.date | date: '%Y.%-m.%-d' }}"}{% unless forloop.last %},{% endunless %}{% endfor %}]

@@ -1,0 +1,26 @@
+# 영상처리 글의 묶음. from과 to는 날짜 순서로 센 글의 번호다. pic은 그림의 이름이면서 /image-processing/ 안의 주소다.
+- name: 주파수 분석
+  text: 푸리에 급수와 변환, FFT, DCT, Wavelet
+  pic: frequency
+  from: 1
+  to: 10
+- name: 필터와 보간
+  text: Gaussian, Canny, 보간, 피라미드
+  pic: filter
+  from: 11
+  to: 15
+- name: 잡음과 복원
+  text: 잡음 모델, Wiener, Non-local Means
+  pic: restoration
+  from: 16
+  to: 21
+- name: 밝기와 색
+  text: 색 공간, 히스토그램, Otsu
+  pic: color
+  from: 22
+  to: 24
+- name: 특징점과 기하
+  text: SIFT, Homography, Optical Flow
+  pic: geometry
+  from: 25
+  to: 30
