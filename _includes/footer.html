@@ -8,6 +8,7 @@
       <li><a href="{% if s.url contains ':' %}{{ s.url }}{% else %}{{ s.url | relative_url }}{% endif %}">{{ s.title }}</a></li>
       {%- endfor %}
     </ul>
-    <small>© 2025–{{ site.time | date: '%Y' }} {{ site.author.name }}</small>
+    {%- assign f_first = site.posts | last %}
+    <small>© {{ f_first.date | date: '%Y' }}–{{ site.time | date: '%Y' }} {{ site.author.name }}</small>
   </div>
 </footer>
