@@ -47,7 +47,7 @@
 
 - id: representation
   name: 압축과 표현
-  text: 동영상 압축, PCA, SVD, Huffman과 산술 부호
+  text: 동영상 압축, PCA, SVD, Huffman 부호, PNG
   tags: [Image Compression, Image Representation]
 
 - id: etc
