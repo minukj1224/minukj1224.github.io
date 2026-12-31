@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "[영상처리] Bilateral Filter와 Guided Filter"
-date: 2026-02-19 23:12:00 +0900
+date: 2023-10-22 17:22:00 +0900
 categories:
   - 영상처리
 tags:
@@ -10,6 +10,8 @@ tags:
   - Guided Filter
 excerpt: "두 필터가 잡음을 줄이는 비율이 같은 식으로 정해지는 것을 유도했다. Bilateral filter가 에지를 가파르게 만드는 조건과 guided filter가 에지의 높이를 줄이는 정도를 계산하고, 사진을 guide로 써서 작은 mask를 키웠다."
 math: true
+redirect_from:
+  - /영상처리/2026/02/19/Edge-Preserving-Filters/
 ---
 
 ## 소개
@@ -93,7 +95,7 @@ $$\begin{aligned}\sum_{i\in\omega_k}\left[I_i(a_kI_i+b_k-p_i)+\epsilon a_k\right
 
 $$a_k=\frac{\sigma_k^2}{\sigma_k^2+\epsilon},\qquad q_i=a_kI_i+(1-a_k)\mu_k$$
 
-[Wiener filter](/영상처리/2026/02/15/Wiener-Filter/)에서 흐림이 없을 때의 $$S_x/(S_x+S_n)$$과 같은 형태이다. 창의 분산이 $$\epsilon$$보다 훨씬 크면 원래 값을 남기고, 훨씬 작으면 평균으로 바꾼다. 잡음만 있는 부분에서는 $$\sigma_k^2=\sigma_n^2$$이므로 잡음이 $$1/(1+\epsilon/\sigma_n^2)$$배가 된다. $$\epsilon=\sigma_r^2$$이면 bilateral filter와 같은 비율이고, 위의 그림에서도 두 필터의 측정값이 겹친다.
+[Wiener filter](/영상처리/2023/09/22/Wiener-Filter/)에서 흐림이 없을 때의 $$S_x/(S_x+S_n)$$과 같은 형태이다. 창의 분산이 $$\epsilon$$보다 훨씬 크면 원래 값을 남기고, 훨씬 작으면 평균으로 바꾼다. 잡음만 있는 부분에서는 $$\sigma_k^2=\sigma_n^2$$이므로 잡음이 $$1/(1+\epsilon/\sigma_n^2)$$배가 된다. $$\epsilon=\sigma_r^2$$이면 bilateral filter와 같은 비율이고, 위의 그림에서도 두 필터의 측정값이 겹친다.
 
 한 화소는 창 $$\vert\omega\vert$$개에 들어가므로 계수를 평균해 $$q_i=\bar a_iI_i+\bar b_i$$로 출력한다. 필요한 계산은 평균 필터뿐이다. 평균 필터는 누적합을 쓰면 창의 크기와 관계없이 화소당 계산량이 일정하다. 1024×1024 영상을 CPU 스레드 하나로 처리한 시간(ms)은 다음과 같다.
 
@@ -241,7 +243,7 @@ for s in (4, 8, 16):
 
 Bilateral filter와 guided filter는 잡음만 있는 부분에서 같은 비율로 잡음을 줄인다. 에지에서는 bilateral filter가 높이를 잘 유지하지만 기울기를 바꾸고, guided filter는 기울기의 방향을 유지하지만 높이를 줄인다. 어느 쪽을 쓰든 남길 수 있는 에지의 높이는 잡음의 크기에 비례한다.
 
-이 한계는 화소 하나의 값으로 비슷한 정도를 판단하는 데서 생긴다. 다음 글에서는 화소 주변의 작은 영역을 통째로 비교하는 non-local means를 다룬다.
+이 한계는 화소 하나의 값으로 비슷한 정도를 판단하는 데서 생긴다. 화소 주변의 작은 영역을 통째로 비교하면 판단이 더 정확해진다.
 
 ## 참고 문헌
 

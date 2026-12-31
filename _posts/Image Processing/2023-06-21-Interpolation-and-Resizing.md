@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "[영상처리] 보간과 리사이즈"
-date: 2026-02-05 22:51:00 +0900
+date: 2023-06-21 21:24:00 +0900
 categories:
   - 영상처리
 tags:
@@ -10,6 +10,8 @@ tags:
   - Image Resizing
 excerpt: "보간의 오차를 주파수별로 유도하고 bicubic의 상수가 -0.5와 -0.75일 때를 비교했다. bilinear 보간을 N번 반복하면 분산이 N/6인 Gaussian filter를 적용한 것과 거의 같다."
 math: true
+redirect_from:
+  - /영상처리/2026/02/05/Interpolation-and-Resizing/
 ---
 
 ## 소개
@@ -25,7 +27,7 @@ Bilinear는 흐려졌고 OpenCV의 bicubic은 윤곽이 원본보다 진해졌�
 3. OpenCV의 bicubic은 반복할수록 중간 주파수의 진폭이 커진다. 12번 돌리면 0.18 cycles/pixel에서 1.29배가 된다.
 4. 영상을 8배로 늘릴 때 `cv2.resize`와 `cv2.warpAffine`의 결과는 3.5픽셀 어긋난다. 픽셀 좌표를 정하는 방법이 다르기 때문이다.
 
-영상을 줄일 때 생기는 문제는 [표본화와 Aliasing](/영상처리/2026/01/07/Sampling-and-Aliasing/)에서 다루었다. 여기서는 영상을 늘리거나 옮기는 경우를 다룬다.
+영상을 줄일 때 생기는 문제는 [표본화와 Aliasing](/영상처리/2023/01/26/Sampling-and-Aliasing/)에서 다루었다. 여기서는 영상을 늘리거나 옮기는 경우를 다룬다.
 
 ## 보간은 합성곱
 
@@ -138,7 +140,7 @@ $$a$$의 차이는 완만하게 변하는 값을 늘릴 때 나타난다. 진폭
 
 $$(1-t)\,t^2+t\,(1-t)^2=t(1-t)$$
 
-$$t$$가 0과 1 사이에 고르게 퍼져 있으면 평균은 $$\int_0^1t(1-t)dt=1/6$$이다. [Gaussian Filter](/영상처리/2026/01/27/Gaussian-Filter/)에서 본 것처럼 kernel을 여러 번 적용하면 분산이 더해지고 모양은 Gaussian에 가까워진다. 따라서 $$N$$번 반복한 결과는 다음 $$\sigma$$의 Gaussian filter를 적용한 것과 비슷하다.
+$$t$$가 0과 1 사이에 고르게 퍼져 있으면 평균은 $$\int_0^1t(1-t)dt=1/6$$이다. [Gaussian Filter](/영상처리/2023/05/10/Gaussian-Filter/)에서 본 것처럼 kernel을 여러 번 적용하면 분산이 더해지고 모양은 Gaussian에 가까워진다. 따라서 $$N$$번 반복한 결과는 다음 $$\sigma$$의 Gaussian filter를 적용한 것과 비슷하다.
 
 $$\sigma=\sqrt{\frac N6}$$
 
@@ -301,7 +303,7 @@ warpAffine, fixed 21.5
 
 세 변환의 크기를 무작위로 바꾼 12가지 경우에서, 세 번 보간한 결과와 가장 비슷한 Gaussian filter의 $$\sigma$$는 평균 0.70이었다. 식의 값은 $$\sqrt{3/6}=0.71$$이다. 학습 영상만 이만큼 흐려지면 추론할 때 들어오는 영상과 고주파의 양이 달라진다.
 
-여러 프레임의 feature를 optical flow로 옮겨 가며 누적하는 모델도 같은 문제가 있다. 매번 bilinear로 옮기면 $$N$$프레임 뒤의 진폭은 $$H(u)^N$$배가 된다. $$u=0.1$$에서 한 번의 응답은 0.967이지만 30프레임이면 0.37이다. Xu 등은 2024년에 video super-resolution에서 bilinear 보간이 고주파를 없앤다고 분석하고, 읽을 위치를 encoding으로 넣은 cross-attention으로 값을 구하는 방법을 제안했다.
+여러 프레임의 feature를 optical flow로 옮겨 가며 누적하는 모델도 같은 문제가 있다. 매번 bilinear로 옮기면 $$N$$프레임 뒤의 진폭은 $$H(u)^N$$배가 된다. $$u=0.1$$에서 한 번의 응답은 0.967이지만 30프레임이면 0.37이다. Xu 등은 2023년에 video super-resolution에서 bilinear 보간이 고주파를 없앤다고 분석하고, 읽을 위치를 encoding으로 넣은 cross-attention으로 값을 구하는 방법을 제안했다.
 
 깊이, disparity, optical flow처럼 완만하게 변하는 값을 늘릴 때는 PyTorch의 `mode='bicubic'`을 그대로 쓰지 않는 것이 좋다. 기본값이 $$a=-3/4$$이어서 평면의 기울기도 화소 간격으로 변하고, 이 결과로 법선이나 gradient loss를 계산하면 격자 무늬가 나온다. `antialias=True`를 넣으면 $$a=-1/2$$로 계산하고 확대할 때는 다른 차이가 없다. Bilinear도 이 용도에서는 $$a=-3/4$$보다 오차가 작다.
 
@@ -322,11 +324,9 @@ Super-resolution에서는 어떤 bicubic인지 적어야 한다. Pillow의 bicub
 
 보간의 오차는 kernel의 푸리에 변환으로 계산할 수 있다. $$H(u)$$가 1에서 벗어난 만큼 진폭이 변하고, 보간을 반복하면 이 차이가 거듭제곱으로 커진다. Bicubic은 상수 $$a$$에 따라 성질이 다르므로 완만한 값을 늘릴 때는 $$a=-1/2$$인 구현이나 spline을 쓰는 편이 정확하다. 픽셀 좌표를 정하는 방법은 보간 방법과 별개이고, 배율이 클수록 큰 위치 오차를 만든다.
 
-다음 글에서는 영상을 단계별로 줄여 여러 크기를 함께 다루는 이미지 피라미드를 다룬다.
-
 ## 참고 문헌
 
 - R. G. Keys, Cubic Convolution Interpolation for Digital Image Processing, IEEE Transactions on Acoustics, Speech, and Signal Processing 29(6), 1153-1160, 1981
 - P. Thévenaz, T. Blu, M. Unser, Interpolation Revisited, IEEE Transactions on Medical Imaging 19(7), 739-758, 2000
 - J. Huang, Z. Zhu, F. Guo, G. Huang, D. Du, The Devil is in the Details: Delving into Unbiased Data Processing for Human Pose Estimation, CVPR, 2020, [arXiv 1911.07524](https://arxiv.org/abs/1911.07524)
-- K. Xu, Z. Yu, X. Wang, M. B. Mi, A. Yao, Enhancing Video Super-Resolution via Implicit Resampling-based Alignment, CVPR, 2024, [arXiv 2305.00163](https://arxiv.org/abs/2305.00163)
+- K. Xu, Z. Yu, X. Wang, M. B. Mi, A. Yao, An Implicit Alignment for Video Super-Resolution, 2023, [arXiv 2305.00163](https://arxiv.org/abs/2305.00163)

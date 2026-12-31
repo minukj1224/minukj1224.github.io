@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "[영상처리] 푸리에 급수"
-date: 2026-01-02 21:14:00 +0900
+date: 2023-01-12 12:42:00 +0900
 categories:
   - 영상처리
 tags:
@@ -10,6 +10,8 @@ tags:
   - Fourier Series
 excerpt: "사진의 한 행을 cosine의 합으로 나타내는 푸리에 급수를 직교성부터 유도하고, 에지에서 생기는 overshoot의 크기와 계수의 감소 속도를 계산했다."
 math: true
+redirect_from:
+  - /영상처리/2026/01/02/Fourier-Series/
 ---
 
 ## 소개

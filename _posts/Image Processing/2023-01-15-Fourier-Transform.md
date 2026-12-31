@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "[영상처리] 푸리에 변환"
-date: 2026-01-05 22:37:00 +0900
+date: 2023-01-15 15:02:00 +0900
 categories:
   - 영상처리
 tags:
@@ -10,11 +10,13 @@ tags:
   - Fourier Transform
 excerpt: "푸리에 급수의 주기를 무한히 늘려 푸리에 변환을 유도하고, 기본 변환쌍과 불확정성 원리를 증명했다. 사진의 에지에서 카메라의 MTF도 계산했다."
 math: true
+redirect_from:
+  - /영상처리/2026/01/05/Fourier-Transform/
 ---
 
 ## 소개
 
-[푸리에 급수](/영상처리/2026/01/02/Fourier-Series/)에서는 사진의 한 행을 주기가 $$T$$인 함수로 놓고 cosine의 합으로 나타냈다. 이때 주파수는 $$1/T$$의 정수배만 사용할 수 있었다. 그러나 사진에 있는 에지나 물체, 필터의 kernel은 반복되지 않는다. 푸리에 변환은 주기를 무한히 늘려서 반복되지 않는 함수를 다루는 방법이고, 주파수 $$u$$는 모든 실수 값을 가질 수 있다.
+[푸리에 급수](/영상처리/2023/01/12/Fourier-Series/)에서는 사진의 한 행을 주기가 $$T$$인 함수로 놓고 cosine의 합으로 나타냈다. 이때 주파수는 $$1/T$$의 정수배만 사용할 수 있었다. 그러나 사진에 있는 에지나 물체, 필터의 kernel은 반복되지 않는다. 푸리에 변환은 주기를 무한히 늘려서 반복되지 않는 함수를 다루는 방법이고, 주파수 $$u$$는 모든 실수 값을 가질 수 있다.
 
 아래 그림은 폭이 16픽셀인 펄스를 32, 64, 128픽셀마다 반복했을 때의 푸리에 계수이다. 주기가 길어지면 계수의 간격은 좁아지지만 모두 같은 곡선 위에 놓인다. 이 곡선이 펄스 하나의 푸리에 변환이다.
 
@@ -84,7 +86,7 @@ $$\begin{aligned}\int f'(x)\,e^{-i2\pi ux}dx&=\Big[f(x)\,e^{-i2\pi ux}\Big]_{-\i
 
 픽셀에서는 미분 대신 차분을 계산한다. 중앙 차분은 $$f$$를 양쪽으로 한 픽셀씩 옮겨 뺀 것이므로 이동 성질로 변환을 구할 수 있다.
 
-$$\begin{aligned}\frac{f(x+1)-f(x-1)}{2}&\longleftrightarrow\frac{e^{i2\pi u}-e^{-i2\pi u}}{2}F(u)\\[4pt]&=i\sin(2\pi u)\,F(u)\end{aligned}$$
+$$\begin{gathered}\frac{f(x+1)-f(x-1)}{2}\ \longleftrightarrow\\[4pt]\frac{e^{i2\pi u}-e^{-i2\pi u}}{2}F(u)=i\sin(2\pi u)\,F(u)\end{gathered}$$
 
 $$u$$가 작으면 $$\sin(2\pi u)\approx2\pi u$$라서 미분과 같다. $$u=0.25$$에서는 미분의 64%이고 $$u=0.5$$에서는 0이다. 주기가 2픽셀인 줄무늬는 $$x+1$$과 $$x-1$$의 밝기가 같으므로 중앙 차분으로는 검출할 수 없다.
 
@@ -221,7 +223,7 @@ $$\sum_nc_n\,e^{i2\pi nx/T}\;\longleftrightarrow\;\sum_nc_n\,\delta\!\left(u-\fr
 
 $$f$$의 제곱을 적분할 때 한쪽에 역변환을 넣고 적분 순서를 바꾼다.
 
-$$\begin{aligned}\int\vert f(x)\vert^2dx&=\int f(x)\left[\int F^*(u)\,e^{-i2\pi ux}du\right]dx\\[4pt]&=\int F^*(u)\left[\int f(x)\,e^{-i2\pi ux}dx\right]du\\[4pt]&=\int\vert F(u)\vert^2du\end{aligned}$$
+$$\begin{aligned}&\int\vert f(x)\vert^2dx\\[4pt]&=\int f(x)\left[\int F^*(u)\,e^{-i2\pi ux}du\right]dx\\[4pt]&=\int F^*(u)\left[\int f(x)\,e^{-i2\pi ux}dx\right]du\\[4pt]&=\int\vert F(u)\vert^2du\end{aligned}$$
 
 푸리에 급수의 Parseval 등식에서 합이 적분으로 바뀐 것이다. 이 등식으로 에너지가 어느 주파수에 있는지 계산할 수 있다. 폭이 $$w$$인 펄스의 에너지 중 $$\vert u\vert<1/w$$에 있는 비율은 $$w$$와 관계없이 다음 값이다.
 
@@ -241,11 +243,11 @@ $$\Delta_u^2=\frac1E\int u^2\vert F(u)\vert^2du$$
 
 먼저 $$\Delta_u$$를 $$x$$에 대한 적분으로 바꾼다. $$f'$$의 변환이 $$i2\pi u\,F(u)$$이므로 $$f'$$에 에너지 등식을 적용한다.
 
-$$\int f'(x)^2dx=4\pi^2\int u^2\vert F(u)\vert^2du=4\pi^2E\,\Delta_u^2$$
+$$\begin{aligned}\int f'(x)^2dx&=4\pi^2\int u^2\vert F(u)\vert^2du\\[4pt]&=4\pi^2E\,\Delta_u^2\end{aligned}$$
 
 다음으로 $$x\,f f'$$을 적분한다. $$ff'=(f^2)'/2$$이고, 폭이 유한한 함수이므로 양쪽 끝에서 $$xf^2$$은 0으로 간다.
 
-$$\int x\,ff'\,dx=\frac12\Big[x f^2\Big]_{-\infty}^{\infty}-\frac12\int f^2dx=-\frac E2$$
+$$\begin{aligned}\int x\,ff'\,dx&=\frac12\Big[x f^2\Big]_{-\infty}^{\infty}-\frac12\int f^2dx\\[4pt]&=-\frac E2\end{aligned}$$
 
 왼쪽을 $$xf$$와 $$f'$$의 내적으로 보고 Cauchy-Schwarz 부등식을 적용한다.
 

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "[영상처리] Hough 변환"
-date: 2026-04-22 21:56:00 +0900
+date: 2025-10-15 21:14:00 +0900
 categories:
   - 영상처리
 tags:
@@ -10,6 +10,8 @@ tags:
   - Line Detection
 excerpt: "에지에서 직선과 원을 찾는 Hough 변환에서 표가 모이는 모양과 우연히 모이는 표의 수를 유도하고, 그 식으로 칸의 크기와 문턱값을 정했다. 고양이 사진에서 모니터의 테두리와 두 눈을 찾고 푸리에 변환과의 관계를 확인했다."
 math: true
+redirect_from:
+  - /영상처리/2026/04/22/Hough-Transform/
 ---
 
 ## 소개
@@ -146,7 +148,7 @@ $$\kappa r\,\mathrm{erf}\!\left(\frac{\Delta}{2\sqrt2\,r\sigma_\theta}\right)\;\
 
 ## RANSAC과 비교
 
-[RANSAC](/영상처리/2026/03/24/Homography-and-RANSAC/)으로도 직선을 찾을 수 있다. 점 두 개를 골라 직선을 만들고 가까운 점을 세는 과정을 반복한다. 직선에 속한 점의 비율이 $$w$$이면 두 점이 모두 그 직선에 속할 확률은 $$w^2$$이고, 99% 확률로 성공하는 데 필요한 반복은 $$\ln0.01/\ln(1-w^2)$$번이다.
+[RANSAC](/영상처리/2025/02/02/Homography-and-RANSAC/)으로도 직선을 찾을 수 있다. 점 두 개를 골라 직선을 만들고 가까운 점을 세는 과정을 반복한다. 직선에 속한 점의 비율이 $$w$$이면 두 점이 모두 그 직선에 속할 확률은 $$w^2$$이고, 99% 확률로 성공하는 데 필요한 반복은 $$\ln0.01/\ln(1-w^2)$$번이다.
 
 | 점의 비율 | 반복 횟수 |
 |---|---:|
@@ -170,7 +172,7 @@ $$\theta$$를 고정하고 $$\rho$$에 대해 푸리에 변환한다. $$(\rho,s)
 
 $$\begin{aligned}&\int h(\theta,\rho)\,e^{-i\omega\rho}\,d\rho\\[4pt]&=\iint f(x,y)\,e^{-i\omega(x\cos\theta+y\sin\theta)}\,dx\,dy\\[4pt]&=F(\omega\cos\theta,\;\omega\sin\theta)\end{aligned}$$
 
-각도 $$\theta$$의 표를 1차원 푸리에 변환한 것은 영상의 [2차원 푸리에 변환](/영상처리/2026/01/14/2D-Fourier-Transform/)을 $$\theta$$ 방향의 직선 위에서 읽은 값과 같다. Parseval의 정리를 쓰면 표의 제곱 합은 그 방향에 있는 에너지의 합이 된다.
+각도 $$\theta$$의 표를 1차원 푸리에 변환한 것은 영상의 [2차원 푸리에 변환](/영상처리/2023/02/15/2D-Fourier-Transform/)을 $$\theta$$ 방향의 직선 위에서 읽은 값과 같다. Parseval의 정리를 쓰면 표의 제곱 합은 그 방향에 있는 에너지의 합이 된다.
 
 $$\int h(\theta,\rho)^2\,d\rho=\frac1{2\pi}\int\left\vert F(\omega\cos\theta,\omega\sin\theta)\right\vert^2d\omega$$
 
@@ -285,8 +287,6 @@ $$\theta$$와 $$\rho$$를 바로 출력하는 모델도 같은 문제가 있다.
 ## 정리
 
 Hough 변환은 점을 지나는 모든 직선에 투표해서 직선을 찾는다. 각도의 간격은 찾으려는 직선의 길이로 정하고, 문턱값은 우연히 모이는 표의 수로 정한다. 기울기 방향에만 투표하면 우연히 모이는 표가 크게 줄어든다. 칸의 크기에서 오는 오차는 가까운 점으로 직선을 다시 맞춰서 줄인다. 누적 배열은 영상의 푸리에 변환과도 이어져 있다.
-
-[푸리에 급수](/영상처리/2026/01/02/Fourier-Series/)에서 시작한 영상처리 기초 글은 이 글로 마친다.
 
 ## 참고 문헌
 

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "[영상처리] 합성곱 정리"
-date: 2026-01-17 15:33:00 +0900
+date: 2023-02-18 21:11:00 +0900
 categories:
   - 영상처리
 tags:
@@ -10,6 +10,8 @@ tags:
   - Convolution
 excerpt: "합성곱이 주파수에서 곱셈이 되는 이유를 유도하고 FFT로 계산할 때 필요한 padding을 구했다. 학습된 ResNet-50에서 합성곱 층의 norm을 계산하고, 위상 상관으로 두 사진의 이동도 구했다."
 math: true
+redirect_from:
+  - /영상처리/2026/01/17/Convolution-Theorem/
 ---
 
 ## 소개
@@ -53,7 +55,7 @@ $$y[n]=\sum_mw[m]\,x[n+m]$$
 
 $$\begin{aligned}Y(u)&=\int\left(\int x(s)\,h(t-s)\,ds\right)e^{-i2\pi ut}\,dt\\[4pt]&=\int x(s)\left(\int h(t-s)\,e^{-i2\pi ut}\,dt\right)ds\\[4pt]&=\int x(s)\,e^{-i2\pi us}\,H(u)\,ds=X(u)\,H(u)\end{aligned}$$
 
-둘째 줄은 적분의 순서를 바꾼 것이고, 셋째 줄은 [푸리에 변환](/영상처리/2026/01/05/Fourier-Transform/)에서 구한 이동의 성질이다. 적분을 합으로 바꾸면 픽셀 신호에서도 같은 식이 된다.
+둘째 줄은 적분의 순서를 바꾼 것이고, 셋째 줄은 [푸리에 변환](/영상처리/2023/01/15/Fourier-Transform/)에서 구한 이동의 성질이다. 적분을 합으로 바꾸면 픽셀 신호에서도 같은 식이 된다.
 
 $$\begin{aligned}X_s(u)&=\sum_nx[n]\,e^{-i2\pi un}\\[4pt]Y_s(u)&=X_s(u)\,H_s(u)\end{aligned}$$
 
@@ -63,13 +65,13 @@ $$\begin{aligned}X_s(u)&=\sum_nx[n]\,e^{-i2\pi un}\\[4pt]Y_s(u)&=X_s(u)\,H_s(u)\
 
 $$\frac1N\sum_{j=0}^{N-1}X[j]\,Z[(k-j)\bmod N]$$
 
-[이산 푸리에 변환](/영상처리/2026/01/09/DFT/)에서 Hann window를 곱한 DFT를 이웃한 세 값으로 계산한 것이 이 식이다. Hann window의 DFT는 $$Z[0]=N/2$$, $$Z[\pm1]=-N/4$$만 0이 아니다. 픽셀마다 값을 곱하는 계산은 새로운 주파수를 만든다. ReLU도 픽셀마다 0이나 1을 곱하는 것과 같으므로 합성곱 층이 만들 수 없는 주파수를 만든다.
+[이산 푸리에 변환](/영상처리/2023/02/02/DFT/)에서 Hann window를 곱한 DFT를 이웃한 세 값으로 계산한 것이 이 식이다. Hann window의 DFT는 $$Z[0]=N/2$$, $$Z[\pm1]=-N/4$$만 0이 아니다. 픽셀마다 값을 곱하는 계산은 새로운 주파수를 만든다. ReLU도 픽셀마다 0이나 1을 곱하는 것과 같으므로 합성곱 층이 만들 수 없는 주파수를 만든다.
 
 ## 원형 합성곱
 
-DFT는 $$X_s(u)$$를 $$u=k/N$$에서 계산한 값이므로 $$X[k]H[k]=Y_s(k/N)$$이다. 앞의 글에서 주파수를 $$1/N$$ 간격으로 뽑아 역변환하면 신호가 $$N$$픽셀마다 반복되어 더해진다는 것을 구했다.
+DFT는 $$X_s(u)$$를 $$u=k/N$$에서 계산한 값이므로 $$X[k]H[k]=Y_s(k/N)$$이다. [이산 푸리에 변환](/영상처리/2023/02/02/DFT/)에서 주파수를 $$1/N$$ 간격으로 뽑아 역변환하면 신호가 $$N$$픽셀마다 반복되어 더해진다는 것을 구했다.
 
-$$\frac1N\sum_{k=0}^{N-1}X[k]\,H[k]\,e^{i2\pi kn/N}=\sum_{m=-\infty}^{\infty}y[n+mN]$$
+$$\begin{aligned}&\frac1N\sum_{k=0}^{N-1}X[k]\,H[k]\,e^{i2\pi kn/N}\\[4pt]&=\sum_{m=-\infty}^{\infty}y[n+mN]\end{aligned}$$
 
 $$y$$의 길이는 $$N+K-1$$이므로 $$N$$을 넘는 $$K-1$$개의 값이 앞으로 돌아와 더해진다.
 
@@ -129,7 +131,7 @@ $$\Vert\bar A\Vert\le\max_{k,l}\Vert\hat A[k,l]\Vert\le K\,\Vert\bar A\Vert$$
 
 ## 계산량
 
-$$K\times K$$ kernel을 직접 계산하면 픽셀마다 곱셈과 덧셈이 $$2K^2$$번 필요하다. FFT의 연산량은 [FFT 알고리즘](/영상처리/2026/01/12/FFT/)에서 구한 $$5N\log_2N$$으로 계산한다. $$M\times M$$ 영상은 $$N=M^2$$이고 실수이므로 절반이다.
+$$K\times K$$ kernel을 직접 계산하면 픽셀마다 곱셈과 덧셈이 $$2K^2$$번 필요하다. FFT의 연산량은 [FFT 알고리즘](/영상처리/2023/02/12/FFT/)에서 구한 $$5N\log_2N$$으로 계산한다. $$M\times M$$ 영상은 $$N=M^2$$이고 실수이므로 절반이다.
 
 $$\frac12\cdot5M^2\log_2M^2=5M^2\log_2M$$
 
@@ -173,7 +175,7 @@ $$C[k]=\vert X[k]\vert^2e^{-i2\pi kd_0/N}$$
 
 $$\frac{\left(\sum_kG\,\vert X\vert^2\right)^2}{\sum_kG^2\,\vert X\vert^2S}\le\sum_k\frac{\vert X\vert^2}{S}$$
 
-등호가 되는 조건은 $$G\propto1/S$$이다. 섞인 성분이 백색 잡음이면 $$S$$가 일정하므로 $$G=1$$, 즉 교차 상관이 가장 좋다. 유리에 비친 장면이나 앞을 가린 물체처럼 섞인 성분도 사진이면 [2차원 푸리에 변환](/영상처리/2026/01/14/2D-Fourier-Transform/)에서 본 것처럼 $$S$$가 $$\vert X\vert^2$$과 비슷한 모양이다. 이때는 $$G=1/\vert X\vert^2$$이고 위상 상관이 된다.
+등호가 되는 조건은 $$G\propto1/S$$이다. 섞인 성분이 백색 잡음이면 $$S$$가 일정하므로 $$G=1$$, 즉 교차 상관이 가장 좋다. 유리에 비친 장면이나 앞을 가린 물체처럼 섞인 성분도 사진이면 [2차원 푸리에 변환](/영상처리/2023/02/15/2D-Fourier-Transform/)에서 본 것처럼 $$S$$가 $$\vert X\vert^2$$과 비슷한 모양이다. 이때는 $$G=1/\vert X\vert^2$$이고 위상 상관이 된다.
 
 나무 사진의 같은 부분을 최대 20픽셀 옮겨 256×256 영상 두 장을 만들고, 한쪽에 백색 잡음이나 고양이 사진을 더했다. 나무 영상의 표준편차는 22이다. 조건마다 600번 반복해 오차가 1픽셀을 넘은 비율을 구했다.
 

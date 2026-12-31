@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "[영상처리] Canny 에지 검출"
-date: 2026-02-02 21:29:00 +0900
+date: 2023-05-25 21:44:00 +0900
 categories:
   - 영상처리
 tags:
@@ -10,6 +10,8 @@ tags:
   - Canny
 excerpt: "Canny가 정한 기준에서 에지의 검출과 위치 오차를 유도하고, 잡음의 gradient 분포로 임계값을 계산했다. NumPy로 구현한 결과는 cv2.Canny와 모든 화소에서 같다."
 math: true
+redirect_from:
+  - /영상처리/2026/02/02/Canny-Edge-Detector/
 ---
 
 ## 소개
@@ -43,7 +45,7 @@ $$h=g'$$을 넣어 계산하면 다음 값이 나온다.
 
 $$\mathrm{SNR}=1.06\sqrt\sigma\,\frac{A}{\sigma_n},\qquad\sigma_x=1.15\sqrt\sigma\,\frac{\sigma_n}{A}$$
 
-영상에서는 에지와 평행한 방향으로도 Gaussian을 적용한다. 이때 잡음의 분산에 $$\int g^2dy=1/(2\sqrt\pi\,\sigma)$$이 곱해진다. SNR은 [미분 필터](/영상처리/2026/01/31/Derivative-Filters/)에서 구한 $$2\sigma A/\sigma_n$$이 되고, 위치 오차에서는 $$\sigma$$가 약분된다.
+영상에서는 에지와 평행한 방향으로도 Gaussian을 적용한다. 이때 잡음의 분산에 $$\int g^2dy=1/(2\sqrt\pi\,\sigma)$$이 곱해진다. SNR은 [미분 필터](/영상처리/2023/05/21/Derivative-Filters/)에서 구한 $$2\sigma A/\sigma_n$$이 되고, 위치 오차에서는 $$\sigma$$가 약분된다.
 
 $$\sigma_x=\sqrt{\frac38}\,\frac{\sigma_n}{A}\approx0.61\,\frac{\sigma_n}{A}$$
 
@@ -65,7 +67,7 @@ $$\sigma=1$$의 위치 오차가 식보다 큰 것은 세 픽셀의 값으로 �
 
 OpenCV는 방향을 가로, 세로, 두 대각선으로 나누고 이웃한 화소와 바로 비교한다. 경계는 22.5도와 67.5도이다. scikit-image는 이웃한 두 화소를 보간한 값과 비교한다. 어느 방법이나 대각선 에지에서는 행마다 두 화소가 남는다. 대각선 이웃까지의 거리는 $$\sqrt2$$이고 45도로 놓인 화소의 줄은 $$\sqrt2/2$$ 간격이므로, 두 줄이 비교 범위 안에 들어가기 때문이다. 화소의 수로 에지의 길이를 재면 대각선은 최대 1.41배로 계산된다.
 
-픽셀보다 정확한 위치가 필요하면 극대와 앞뒤의 값으로 꼭짓점을 구한다. 직선 에지에서 gradient의 단면은 Gaussian이므로 [Gaussian Filter](/영상처리/2026/01/27/Gaussian-Filter/)의 heatmap과 같은 식을 쓸 수 있다. 위의 위치 오차도 이 방법으로 구했다. 45도에 가까운 에지에서는 두 줄의 화소에서 구한 위치가 번갈아 좌우로 벗어날 수 있다. Grompone von Gioi와 Randall은 2017년에 이 문제를 분석하고 가로나 세로 방향으로만 비교하는 방법을 제안했다.
+픽셀보다 정확한 위치가 필요하면 극대와 앞뒤의 값으로 꼭짓점을 구한다. 직선 에지에서 gradient의 단면은 Gaussian이므로 [Gaussian Filter](/영상처리/2023/05/10/Gaussian-Filter/)의 heatmap과 같은 식을 쓸 수 있다. 위의 위치 오차도 이 방법으로 구했다. 45도에 가까운 에지에서는 두 줄의 화소에서 구한 위치가 번갈아 좌우로 벗어날 수 있다. Grompone von Gioi와 Randall은 2017년에 이 문제를 분석하고 가로나 세로 방향으로만 비교하는 방법을 제안했다.
 
 {% include plot.html src="canny/steps" w=736 h=215 mw=350 mh=400 alt="고양이 눈 주위의 gradient 크기, 극대만 남긴 결과, 높은 임계값만 적용한 결과, 두 임계값을 적용한 결과. 임계값이 하나이면 선이 자주 끊어지고 둘이면 이어진다" text="표준편차가 10인 잡음을 더한 사진의 단계별 결과. \(\sigma=1.4\)이다." %}
 
@@ -170,7 +172,7 @@ for pair in ((50, 100), (100, 200)):
 (100, 200) edge pixels 13026 different 0
 ```
 
-두 결과가 모든 화소에서 같다. 다음은 잡음의 크기로 임계값을 정하는 함수이다. 잡음은 [Wavelet 변환](/영상처리/2026/01/25/Wavelet-Transform/)에서 사용한 대각선 성분의 중앙값으로 추정한다. Gaussian을 미분한 값은 실수이므로 64를 곱해 16비트 정수로 바꾸고 `cv2.Canny`에 `dx`, `dy`로 넣는다.
+두 결과가 모든 화소에서 같다. 다음은 잡음의 크기로 임계값을 정하는 함수이다. 잡음은 [Wavelet 변환](/영상처리/2023/03/25/Wavelet-Transform/)에서 사용한 대각선 성분의 중앙값으로 추정한다. Gaussian을 미분한 값은 실수이므로 64를 곱해 16비트 정수로 바꾸고 `cv2.Canny`에 `dx`, `dy`로 넣는다.
 
 ```python
 def gradient(x, sigma):
@@ -247,7 +249,7 @@ noise 20: high 10.18, found 1.00, false 26
 |---|---|---|---|---|---|
 | 에지의 길이 | 3400 | 2955 | 2288 | 1475 | 812 |
 
-이 차이는 Canny 에지를 모델의 입력으로 쓸 때 중요하다. ControlNet 논문의 첫 판을 보면 임계값을 무작위로 바꾸며 학습 데이터를 만들었다. 학습할 때 임계값과 해상도를 고정하면 추론할 때도 같은 값을 써야 비슷한 양의 에지가 들어간다.
+이 차이는 Canny 에지를 모델의 입력으로 쓸 때 중요하다. ControlNet 논문을 보면 임계값을 무작위로 바꾸며 학습 데이터를 만들었다. 학습할 때 임계값과 해상도를 고정하면 추론할 때도 같은 값을 써야 비슷한 양의 에지가 들어간다.
 
 에지를 예측하는 모델은 대부분 두꺼운 선을 출력한다. HED는 에지가 아닌 화소가 90%여서 loss에 가중치를 주어 학습했고, 평가할 때는 출력에 NMS를 적용해 가는 선으로 만들었다. 같은 모델이라도 NMS와 임계값의 처리 방법이 다르면 점수를 비교할 수 없다.
 
@@ -257,12 +259,10 @@ noise 20: high 10.18, found 1.00, false 26
 
 Canny의 네 단계는 모두 잡음과 에지의 비 $$\kappa=2\sigma A/\sigma_n$$으로 설명할 수 있다. $$\sigma$$는 이 비를 키우고, 높은 임계값은 화소의 수로 정해지며, 낮은 임계값은 에지가 끊어지는 횟수를 줄인다. 임계값을 고정하면 잡음, 해상도, 방향에 따라 결과가 달라진다.
 
-다음 글에서는 픽셀 사이의 값을 구하는 보간과 영상의 크기를 바꿀 때 생기는 오차를 다룬다.
-
 ## 참고 문헌
 
 - J. Canny, A Computational Approach to Edge Detection, IEEE Transactions on Pattern Analysis and Machine Intelligence 8(6), 679-698, 1986
 - S. O. Rice, Mathematical Analysis of Random Noise, Bell System Technical Journal 24(1), 46-156, 1945
 - R. Grompone von Gioi, G. Randall, A Sub-Pixel Edge Detector: an Implementation of the Canny/Devernay Algorithm, Image Processing On Line 7, 347-372, 2017
 - S. Xie, Z. Tu, Holistically-Nested Edge Detection, ICCV, 2015, [arXiv 1504.06375](https://arxiv.org/abs/1504.06375)
-- L. Zhang, A. Rao, M. Agrawala, Adding Conditional Control to Text-to-Image Diffusion Models, ICCV, 2023, [arXiv 2302.05543](https://arxiv.org/abs/2302.05543)
+- L. Zhang, M. Agrawala, Adding Conditional Control to Text-to-Image Diffusion Models, 2023, [arXiv 2302.05543](https://arxiv.org/abs/2302.05543)

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "[영상처리] 카메라 보정"
-date: 2026-04-01 22:31:00 +0900
+date: 2025-04-04 12:22:00 +0900
 categories:
   - 영상처리
 tags:
@@ -10,6 +10,8 @@ tags:
   - Lens Distortion
 excerpt: "체커보드의 homography에서 초점 거리를 구하는 식을 유도하고, 실제 사진 13장으로 보정 결과의 오차를 계산했다. 재투영 오차가 같은데도 초점 거리와 영상 구석의 왜곡이 달라지는 이유와 판을 찍는 방법을 정리했다."
 math: true
+redirect_from:
+  - /영상처리/2026/04/01/Camera-Calibration/
 ---
 
 ## 소개
@@ -47,7 +49,7 @@ $$\begin{aligned}g&=1+k_1r^2+k_2r^4+k_3r^6\\[4pt]x_d&=x\,g+2p_1xy+p_2(r^2+2x^2)\
 
 $$H=\lambda K\begin{bmatrix}\mathbf r_1&\mathbf r_2&\mathbf t\end{bmatrix}$$
 
-$$H$$는 [Homography와 RANSAC](/영상처리/2026/03/24/Homography-and-RANSAC/)에서 유도한 방법으로 사진마다 구한다. Zhang은 2000년에 $$\mathbf r_1$$과 $$\mathbf r_2$$가 서로 수직이고 길이가 같다는 조건으로 $$K$$를 구하는 방법을 발표했다. $$H$$의 첫 두 열을 $$\mathbf h_1$$, $$\mathbf h_2$$라고 하면 두 벡터에 $$K^{-1}$$을 곱한 것이 $$\mathbf r_1$$, $$\mathbf r_2$$에 비례하므로 다음 두 식이 나온다.
+$$H$$는 [Homography와 RANSAC](/영상처리/2025/02/02/Homography-and-RANSAC/)에서 유도한 방법으로 사진마다 구한다. Zhang은 2000년에 $$\mathbf r_1$$과 $$\mathbf r_2$$가 서로 수직이고 길이가 같다는 조건으로 $$K$$를 구하는 방법을 발표했다. $$H$$의 첫 두 열을 $$\mathbf h_1$$, $$\mathbf h_2$$라고 하면 두 벡터에 $$K^{-1}$$을 곱한 것이 $$\mathbf r_1$$, $$\mathbf r_2$$에 비례하므로 다음 두 식이 나온다.
 
 $$\begin{gathered}B=K^{-\top}K^{-1}\\[4pt]\mathbf h_1^{\top}B\,\mathbf h_2=0\\[4pt]\mathbf h_1^{\top}B\,\mathbf h_1=\mathbf h_2^{\top}B\,\mathbf h_2\end{gathered}$$
 
@@ -281,7 +283,7 @@ rate 0.65: 9.880 px after 5, 0.014 px after 20
 
 ## 모델을 만들 때 주의할 점
 
-입력 영상의 크기를 바꾸거나 자르면 $$K$$도 함께 바꿔야 한다. 크기를 $$\alpha$$배로 바꿀 때는 [보간과 리사이즈](/영상처리/2026/02/05/Interpolation-and-Resizing/)의 규칙대로 화소의 중심을 맞춘다.
+입력 영상의 크기를 바꾸거나 자르면 $$K$$도 함께 바꿔야 한다. 크기를 $$\alpha$$배로 바꿀 때는 [보간과 리사이즈](/영상처리/2023/06/21/Interpolation-and-Resizing/)의 규칙대로 화소의 중심을 맞춘다.
 
 $$\begin{gathered}f'=\alpha\,f\\[4pt]c'=\alpha\left(c+\tfrac12\right)-\tfrac12\end{gathered}$$
 
@@ -296,8 +298,6 @@ $$\begin{gathered}f'=\alpha\,f\\[4pt]c'=\alpha\left(c+\tfrac12\right)-\tfrac12\e
 ## 정리
 
 방향이 다른 체커보드의 homography에서 $$K$$를 구하고, 재투영 오차를 줄이면서 왜곡까지 함께 추정한다. 재투영 오차는 보정에 쓴 점에서만 잰 값이므로, 초점 거리의 표준편차와 코너가 놓인 범위를 함께 확인해야 한다. 판을 20도 이상 기울인 사진과 영상의 구석까지 판이 닿는 사진이 모두 필요하다.
-
-다음 글에서는 연속한 두 영상에서 화소마다 움직임을 구하는 optical flow를 다룬다.
 
 ## 참고 문헌
 

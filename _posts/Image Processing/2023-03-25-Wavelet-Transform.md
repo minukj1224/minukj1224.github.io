@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "[영상처리] Wavelet 변환"
-date: 2026-01-25 14:12:00 +0900
+date: 2023-03-25 15:20:00 +0900
 categories:
   - 영상처리
 tags:
@@ -11,11 +11,13 @@ tags:
   - Image Denoising
 excerpt: "완전 복원 조건에서 Daubechies 필터의 값을 유도하고, 에지가 있는 영상에서 wavelet과 푸리에 변환의 근사 오차가 줄어드는 속도를 비교했다. 계수를 줄여 잡음을 제거하는 방법과 정수 변환도 정리했다."
 math: true
+redirect_from:
+  - /영상처리/2026/01/25/Wavelet-Transform/
 ---
 
 ## 소개
 
-[DCT와 JPEG 압축](/영상처리/2026/01/22/DCT-and-JPEG/)에서 품질을 낮추면 하늘이 8×8 블록 모양의 계단으로 바뀌었다. JPEG 2000은 블록을 나누지 않고 영상 전체에 wavelet 변환을 적용한다. 아래 그림은 같은 나무 사진을 두 방식으로 5.4 KB가 되게 저장한 결과이다. PSNR은 JPEG가 35.3 dB, JPEG 2000이 39.9 dB이다.
+[DCT와 JPEG 압축](/영상처리/2023/03/13/DCT-and-JPEG/)에서 품질을 낮추면 하늘이 8×8 블록 모양의 계단으로 바뀌었다. JPEG 2000은 블록을 나누지 않고 영상 전체에 wavelet 변환을 적용한다. 아래 그림은 같은 나무 사진을 두 방식으로 5.4 KB가 되게 저장한 결과이다. PSNR은 JPEG가 35.3 dB, JPEG 2000이 39.9 dB이다.
 
 {% include plot.html src="wavelet/jp2" w=736 h=215 mw=350 mh=400 alt="나무 사진의 일부, JPEG로 저장한 결과, 같은 크기의 JPEG 2000으로 저장한 결과, 3단계 Haar 변환의 계수. JPEG는 하늘이 블록 모양의 계단이 되었고 JPEG 2000에는 블록이 없다. Haar 계수는 나무 부분에서만 크다" text="5.4 KB로 저장한 나무 사진의 일부와 같은 부분의 Haar 변환. 계수는 색이 진할수록 크다. JPEG는 품질 10이고, Huffman 부호를 이 영상에 맞게 만들어 앞 글의 11.4 KB보다 작다." %}
 
@@ -28,7 +30,7 @@ math: true
 
 ## 위치와 주파수의 범위
 
-[푸리에 변환](/영상처리/2026/01/05/Fourier-Transform/)에서 신호의 폭과 스펙트럼의 폭을 곱한 값은 $$1/(4\pi)$$보다 작을 수 없었다. 계수 하나가 맡는 위치의 범위를 줄이면 주파수의 범위는 넓어진다. DFT, 블록 DCT, wavelet 변환은 이 범위를 나누는 방법이 다르다.
+[푸리에 변환](/영상처리/2023/01/15/Fourier-Transform/)에서 신호의 폭과 스펙트럼의 폭을 곱한 값은 $$1/(4\pi)$$보다 작을 수 없었다. 계수 하나가 맡는 위치의 범위를 줄이면 주파수의 범위는 넓어진다. DFT, 블록 DCT, wavelet 변환은 이 범위를 나누는 방법이 다르다.
 
 {% include plot.html src="wavelet/tiling" w=736 h=265 mw=350 mh=160 alt="가로축이 위치, 세로축이 주파수인 평면을 나눈 모양. DFT는 가로로 긴 띠 16개, 블록 DCT는 같은 크기의 정사각형 16개, wavelet은 주파수가 높을수록 좁고 긴 칸이다" text="계수 16개가 위치와 주파수를 나누는 방법. 칸 하나가 계수 하나이고 넓이는 모두 같다." %}
 
@@ -70,7 +72,7 @@ $$\begin{aligned}x[m]=\ &\sum_na[n]\,h[m-2n]\\[4pt]&+\sum_nd[n]\,g[m-2n]\end{ali
 
 $$\sum_kh[k]\,h[k+2m]=\begin{cases}1&m=0\\0&m\ne0\end{cases}$$
 
-왼쪽은 $$h$$의 autocorrelation에서 짝수 칸의 값만 고른 것이다. Autocorrelation의 스펙트럼은 $$\vert H(u)\vert^2$$이다. [표본화와 Aliasing](/영상처리/2026/01/07/Sampling-and-Aliasing/)에서처럼 홀수 칸을 0으로 바꾸면 스펙트럼은 $$u$$에서의 값과 $$u+\frac12$$에서의 값을 평균한 것이 된다. 오른쪽의 스펙트럼은 모든 주파수에서 1이다. 따라서 조건은 다음과 같다.
+왼쪽은 $$h$$의 autocorrelation에서 짝수 칸의 값만 고른 것이다. Autocorrelation의 스펙트럼은 $$\vert H(u)\vert^2$$이다. [표본화와 Aliasing](/영상처리/2023/01/26/Sampling-and-Aliasing/)에서처럼 홀수 칸을 0으로 바꾸면 스펙트럼은 $$u$$에서의 값과 $$u+\frac12$$에서의 값을 평균한 것이 된다. 오른쪽의 스펙트럼은 모든 주파수에서 1이다. 따라서 조건은 다음과 같다.
 
 $$\vert H(u)\vert^2+\vert H(u+\tfrac12)\vert^2=2$$
 
@@ -114,7 +116,7 @@ $$\begin{aligned}0&=\alpha(\alpha+2\beta)+(2\alpha+\beta)\beta\\[4pt]&=(\alpha+\
 
 합이 1이고 곱이 $$-\frac12$$인 두 수는 $$(1\pm\sqrt3)/2$$이다. 둘을 바꾸면 필터의 순서만 뒤집힌다. 하나를 넣으면 D4 필터이다.
 
-$$h=\frac{1}{4\sqrt2}\left(1+\sqrt3,\ 3+\sqrt3,\ 3-\sqrt3,\ 1-\sqrt3\right)$$
+$$4\sqrt2\,h=\left(1+\sqrt3,3+\sqrt3,3-\sqrt3,1-\sqrt3\right)$$
 
 값은 0.4830, 0.8365, 0.2241, $$-0.1294$$이다. 응답은 $$\vert H\vert^2=2\cos^4(\pi u)\left(1+2\sin^2(\pi u)\right)$$이고, Haar는 $$2\cos^2(\pi u)$$이다. $$p$$를 늘리면 같은 방법으로 길이가 $$2p$$인 필터를 얻는다.
 
@@ -134,7 +136,7 @@ $$\begin{aligned}M&\approx\sum_{2^j>T/A}\ell\,2^{-j}\ \propto\ \frac{\ell A}{T}\
 
 $$T$$를 없애면 $$\varepsilon\propto\ell^2A^2/M$$이다.
 
-푸리에 변환에서는 에지의 영향이 높은 주파수까지 퍼진다. [푸리에 급수](/영상처리/2026/01/02/Fourier-Series/)에서 불연속이 있는 신호의 계수는 $$1/k$$로 감소했다. 제곱해서 더하면 크기가 $$\rho$$보다 큰 주파수의 에너지는 $$1/\rho$$에 비례한다. 에지의 방향이 여러 가지이면 그 안쪽의 계수를 모두 남겨야 하고, 계수의 수는 $$\rho^2$$에 비례한다. 따라서 $$\varepsilon\propto1/\sqrt M$$이다. DCT도 같다.
+푸리에 변환에서는 에지의 영향이 높은 주파수까지 퍼진다. [푸리에 급수](/영상처리/2023/01/12/Fourier-Series/)에서 불연속이 있는 신호의 계수는 $$1/k$$로 감소했다. 제곱해서 더하면 크기가 $$\rho$$보다 큰 주파수의 에너지는 $$1/\rho$$에 비례한다. 에지의 방향이 여러 가지이면 그 안쪽의 계수를 모두 남겨야 하고, 계수의 수는 $$\rho^2$$에 비례한다. 따라서 $$\varepsilon\propto1/\sqrt M$$이다. DCT도 같다.
 
 4096×4096 영상에 반지름이 1300화소인 원을 그려 확인했다. $$M$$을 500에서 4000으로 늘리며 잰 지수는 Haar 변환이 $$-1.04$$, DFT가 $$-0.50$$이었다. 사진에서는 다음과 같다.
 
@@ -361,13 +363,13 @@ $$a$$만 다음 층으로 넘기면 aliasing이 남는다. Haar의 LL은 2×2 av
 
 양자화할 모델에서는 값의 범위에 주의한다. 직교 필터의 LL은 단계마다 최댓값이 두 배가 된다. 8비트 영상을 3단계 변환하면 LL의 범위는 0~2040이고, 고역 계수는 대부분 0에 가깝다. 하나의 scale로 양자화하면 고역의 정보가 없어지므로 대역마다 scale을 따로 정하거나 LL을 평균으로 정규화해야 한다.
 
-Receptive field를 넓히는 데에도 쓸 수 있다. WTConv는 여러 단계의 wavelet 계수에 작은 depthwise 합성곱을 적용하고 역변환으로 합친다. 단계가 하나 늘 때마다 receptive field는 두 배가 되고 parameter는 일정한 양만 늘어난다. 큰 kernel을 직접 쓰면 parameter가 크기의 제곱에 비례한다.
+Receptive field를 넓히는 데에도 쓸 수 있다. MWCNN은 U-Net의 pooling과 upsampling을 wavelet 변환과 역변환으로 바꾼 복원 모델이다. 크기를 줄일 때 버리는 값이 없고, 단계가 하나 늘 때마다 3×3 합성곱이 입력에서 차지하는 범위가 두 배가 된다. 대신 채널이 네 배로 늘어나므로 바로 뒤의 합성곱으로 채널을 줄인다.
 
 ## 정리
 
 Wavelet 변환은 두 필터로 신호를 나누고 두 칸에 하나씩만 남기는 계산을 반복한 것이다. 완전 복원 조건과 vanishing moment 조건만으로 D4 필터의 값이 정해진다. 에지가 있는 영상에서는 큰 계수가 에지 주변에만 있으므로 같은 수의 계수로 푸리에 변환보다 작은 오차를 얻는다. 위치에 따라 계수가 달라지는 것이 단점이고, 여러 위치의 결과를 평균하면 줄어든다.
 
-주파수 분석은 여기까지이다. 다음 글부터는 화소에 직접 적용하는 필터를 다룬다. 첫 번째는 Gaussian filter이다.
+다음 글부터는 화소에 직접 적용하는 필터를 다룬다.
 
 ## 참고 문헌
 
@@ -379,4 +381,4 @@ Wavelet 변환은 두 필터로 신호를 나누고 두 칸에 하나씩만 남�
 - S. G. Chang, B. Yu, M. Vetterli, Adaptive Wavelet Thresholding for Image Denoising and Compression, IEEE Transactions on Image Processing 9(9), 1532-1546, 2000
 - A. Skodras, C. Christopoulos, T. Ebrahimi, The JPEG 2000 Still Image Compression Standard, IEEE Signal Processing Magazine 18(5), 36-58, 2001
 - L. Dinh, D. Krueger, Y. Bengio, NICE: Non-linear Independent Components Estimation, ICLR Workshop, 2015, [arXiv 1410.8516](https://arxiv.org/abs/1410.8516)
-- S. E. Finder, R. Amoyal, E. Treister, O. Freifeld, Wavelet Convolutions for Large Receptive Fields, ECCV, 2024, [arXiv 2407.05848](https://arxiv.org/abs/2407.05848)
+- P. Liu, H. Zhang, K. Zhang, L. Lin, W. Zuo, Multi-level Wavelet-CNN for Image Restoration, CVPR Workshops, 2018, [arXiv 1805.07071](https://arxiv.org/abs/1805.07071)

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "[영상처리] 미분 필터"
-date: 2026-01-31 16:48:00 +0900
+date: 2023-05-21 16:50:00 +0900
 categories:
   - 영상처리
 tags:
@@ -10,6 +10,8 @@ tags:
   - Edge Detection
 excerpt: "Sobel과 Scharr의 방향 오차, Gaussian을 미분한 필터의 잡음, 곡선인 에지의 위치 오차를 식으로 유도했다. Sobel loss가 격자무늬를 구분하지 못하는 이유도 정리했다."
 math: true
+redirect_from:
+  - /영상처리/2026/01/31/Derivative-Filters/
 ---
 
 ## 소개
@@ -80,9 +82,9 @@ $$\hat\theta-\theta\approx\frac{\omega^2}{4}\left(\frac16-a\right)\sin4\theta$$
 
 영상을 $$\sigma$$인 Gaussian $$g$$로 흐리게 한 뒤 미분하는 것은 미분한 Gaussian을 한 번 적용하는 것과 같다.
 
-$$\partial_x(g*f)=(\partial_xg)*f,\qquad\partial_xg=-\frac{x}{\sigma^2}\,g(x,y)$$
+$$\begin{gathered}\partial_x(g*f)=(\partial_xg)*f\\[4pt]\partial_xg=-\frac{x}{\sigma^2}\,g(x,y)\end{gathered}$$
 
-응답은 $$i2\pi u$$에 $$e^{-2\pi^2\sigma^2(u^2+v^2)}$$을 곱한 값이다. 세로 방향으로 미분할 때도 같은 값이 곱해지므로 방향 오차가 없다. 픽셀에서는 [Gaussian Filter](/영상처리/2026/01/27/Gaussian-Filter/)에서 본 표본 간격의 영향이 남지만, $$\sigma=1$$이면 $$\rho=0.3$$까지 0.012도 이하이다.
+응답은 $$i2\pi u$$에 $$e^{-2\pi^2\sigma^2(u^2+v^2)}$$을 곱한 값이다. 세로 방향으로 미분할 때도 같은 값이 곱해지므로 방향 오차가 없다. 픽셀에서는 [Gaussian Filter](/영상처리/2023/05/10/Gaussian-Filter/)에서 본 표본 간격의 영향이 남지만, $$\sigma=1$$이면 $$\rho=0.3$$까지 0.012도 이하이다.
 
 픽셀마다 독립인 잡음의 표준편차가 $$\sigma_n$$이면 필터를 적용한 뒤의 분산은 kernel의 제곱합을 곱한 값이다. $$g^2$$은 분산이 $$\sigma^2/2$$인 Gaussian을 $$4\pi\sigma^2$$으로 나눈 것이므로 $$x^2$$의 평균은 $$\sigma^2/2$$이다.
 

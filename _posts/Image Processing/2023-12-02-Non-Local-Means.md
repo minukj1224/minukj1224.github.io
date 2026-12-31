@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "[영상처리] Non-local Means"
-date: 2026-02-22 15:55:00 +0900
+date: 2023-12-02 20:30:00 +0900
 categories:
   - 영상처리
 tags:
@@ -10,11 +10,13 @@ tags:
   - Denoising
 excerpt: "화소 하나 대신 작은 영역을 비교할 때 판단이 얼마나 정확해지는지 계산하고, 원본 없이 오차를 추정하는 SURE를 유도해 필터의 세기를 정했다. Non-local means의 가중치와 self-attention의 관계도 정리했다."
 math: true
+redirect_from:
+  - /영상처리/2026/02/22/Non-Local-Means/
 ---
 
 ## 소개
 
-[Bilateral filter](/영상처리/2026/02/19/Edge-Preserving-Filters/)는 화소 하나의 값으로 두 위치가 비슷한지 판단한다. 잡음이 크면 화소 하나의 값은 믿기 어렵고, 낮은 에지가 잡음과 함께 흐려진다. Non-local means는 화소 주변의 작은 영역(patch)을 통째로 비교한다. 표준편차가 20인 잡음을 더한 고양이 사진에 두 필터를 적용했다.
+[Bilateral filter](/영상처리/2023/10/22/Edge-Preserving-Filters/)는 화소 하나의 값으로 두 위치가 비슷한지 판단한다. 잡음이 크면 화소 하나의 값은 믿기 어렵고, 낮은 에지가 잡음과 함께 흐려진다. Non-local means는 화소 주변의 작은 영역(patch)을 통째로 비교한다. 표준편차가 20인 잡음을 더한 고양이 사진에 두 필터를 적용했다.
 
 {% include plot.html src="nlm/hook" w=736 h=215 mw=350 mh=400 alt="잡음이 있는 고양이 사진에 bilateral filter와 non-local means를 적용한 결과. bilateral filter의 결과에는 털에 얼룩이 남아 있고, non-local means의 결과는 털이 매끄럽고 눈의 윤곽이 또렷하다" text="PSNR은 앞의 세 장이 순서대로 22.5, 32.1, 33.4dB이다." %}
 
@@ -62,7 +64,7 @@ $$\begin{aligned}\hat x_i&=\frac{\sum_jw_{ij}\,y_j}{\sum_jw_{ij}}\\[4pt]w_{ij}&=
 
 $$\begin{aligned}&\exp\left(-\sum_m\frac{(e_m-c_m)^2}{nh^2}\right)\\[4pt]&=\prod_m\exp\left(-\frac{(e_m-c_m)^2}{nh^2}\right)\end{aligned}$$
 
-평균에 들어가는 값은 patch의 중심 화소 하나이므로, 나머지 화소에 대한 항은 분자와 분모에서 약분된다. 남은 식은 $$2\sigma_r^2=nh^2$$인 bilateral filter와 같다. 앞 글의 결과에 넣으면 남는 잡음의 비율이 나온다.
+평균에 들어가는 값은 patch의 중심 화소 하나이므로, 나머지 화소에 대한 항은 분자와 분모에서 약분된다. 남은 식은 $$2\sigma_r^2=nh^2$$인 bilateral filter와 같다. [Bilateral filter에서 구한 식](/영상처리/2023/10/22/Edge-Preserving-Filters/)에 넣으면 남는 잡음의 비율이 나온다.
 
 $$\frac1{1+\sigma_r^2/\sigma^2}=\frac1{1+nh^2/2\sigma^2}$$
 
@@ -96,7 +98,7 @@ $$N_{e}=\frac{\left(\sum_jw_{ij}\right)^2}{\sum_jw_{ij}^2}$$
 | 나무, 20 | 22.1 | 34.8 | 36.5 | 37.6 |
 | 나무, 30 | 18.8 | 33.0 | 34.6 | 35.6 |
 
-BM3D도 비슷한 patch를 모은다. Non-local means는 모은 patch의 평균만 남기지만, BM3D는 patch를 쌓아 3차원 배열로 만들고 변환한 뒤 작은 계수만 0으로 바꾼다. Patch 사이에 잡음보다 큰 차이가 있으면 그 계수가 남으므로 원본의 차이도 보존된다. 두 번째 단계에서는 첫 결과를 원본 대신 써서 [Wiener filter](/영상처리/2026/02/15/Wiener-Filter/)를 적용한다.
+BM3D도 비슷한 patch를 모은다. Non-local means는 모은 patch의 평균만 남기지만, BM3D는 patch를 쌓아 3차원 배열로 만들고 변환한 뒤 작은 계수만 0으로 바꾼다. Patch 사이에 잡음보다 큰 차이가 있으면 그 계수가 남으므로 원본의 차이도 보존된다. 두 번째 단계에서는 첫 결과를 원본 대신 써서 [Wiener filter](/영상처리/2023/09/22/Wiener-Filter/)를 적용한다.
 
 ## 원본 없이 h 정하기
 
@@ -144,7 +146,7 @@ Wang 등은 2018년에 이 관계를 이용해 non-local block을 제안했다. 
 
 ## 구현
 
-위치마다 patch를 비교하면 patch의 크기만큼 계산이 늘어난다. 영상을 한 방향으로 옮겨 차이를 제곱하고 평균 필터를 적용하면 모든 위치의 거리를 한 번에 구할 수 있고, 계산량은 patch의 크기와 관계가 없다. 앞 글의 bilateral filter 코드에 평균 필터를 한 줄 더한 것과 같다.
+위치마다 patch를 비교하면 patch의 크기만큼 계산이 늘어난다. 영상을 한 방향으로 옮겨 차이를 제곱하고 평균 필터를 적용하면 모든 위치의 거리를 한 번에 구할 수 있고, 계산량은 patch의 크기와 관계가 없다. [Bilateral Filter와 Guided Filter](/영상처리/2023/10/22/Edge-Preserving-Filters/)의 코드에 평균 필터를 한 줄 더한 것과 같다.
 
 ```python
 import cv2
@@ -228,7 +230,7 @@ mean 53, without bias 158
 
 라이브러리마다 $$h$$의 의미가 다르다. `cv2.fastNlMeansDenoising`은 $$2\sigma^2$$을 빼지 않고, `skimage.restoration.denoise_nl_means`는 `sigma`를 넣었을 때만 뺀다. $$\sigma=20$$인 고양이 사진에서 PSNR이 가장 높은 $$h$$는 OpenCV에서 $$1.0\sigma$$, skimage에서 `sigma`를 넣지 않으면 $$0.9\sigma$$, 넣으면 $$0.6\sigma$$였다. 한 라이브러리에서 정한 값을 다른 곳에 그대로 쓰면 안 된다.
 
-이웃한 화소의 잡음이 비슷하면 결과가 크게 나빠진다. 앞의 계산은 모두 화소마다 잡음이 독립이라고 가정했다. 표준편차를 20으로 유지하고 이웃 화소의 상관계수를 0.58로 만들면 $$h=0.6\sigma$$의 PSNR이 33.4dB에서 30.4dB로 낮아졌다. [영상 잡음 모델](/영상처리/2026/02/12/Noise-Model/)에서 측정한 스마트폰 사진의 상관계수와 비슷한 값이다. 잡음이 만든 얼룩이 patch 안에서 무늬처럼 보이고, 거리의 표준편차도 식보다 커진다. 카메라가 처리한 사진보다 raw 영상에 적용하는 것이 좋다.
+이웃한 화소의 잡음이 비슷하면 결과가 크게 나빠진다. 앞의 계산은 모두 화소마다 잡음이 독립이라고 가정했다. 표준편차를 20으로 유지하고 이웃 화소의 상관계수를 0.58로 만들면 $$h=0.6\sigma$$의 PSNR이 33.4dB에서 30.4dB로 낮아졌다. [영상 잡음 모델](/영상처리/2023/09/10/Noise-Model/)에서 측정한 스마트폰 사진의 상관계수와 비슷한 값이다. 잡음이 만든 얼룩이 patch 안에서 무늬처럼 보이고, 거리의 표준편차도 식보다 커진다. 카메라가 처리한 사진보다 raw 영상에 적용하는 것이 좋다.
 
 SURE는 $$\sigma$$를 정확히 알아야 한다. $$\sigma=20$$인 영상에서 $$\sigma$$를 16으로 잘못 넣으면 $$h=0.3\sigma$$를 골라 MSE가 29.7에서 42.7로 커졌고, 24로 넣으면 $$1.0\sigma$$를 골라 35.6이 되었다. 잡음이 Gaussian이 아니거나 화소마다 독립이 아니면 식 자체가 맞지 않는다. 조건이 맞으면 loss로도 쓸 수 있다. Soltanayev와 Chun은 2018년에 원본 대신 SURE를 loss로 써서 잡음 제거 모델을 학습하고, 원본으로 학습한 모델에 가까운 결과를 보고했다. 이때 미분의 합도 위와 같이 무작위 영상으로 추정한다.
 
@@ -239,8 +241,6 @@ SURE는 $$\sigma$$를 정확히 알아야 한다. $$\sigma=20$$인 영상에서 
 ## 정리
 
 Non-local means는 여러 화소를 함께 비교해서 잡음이 큰 영상에서도 비슷한 위치를 찾는다. 비교하는 화소가 $$n$$배가 되면 거리의 표준편차가 $$1/\sqrt n$$배가 되고, 중심 화소의 잡음이 결과에 남는 문제도 줄어든다. 비슷한 영역이 없는 곳에서는 효과가 없다. 필터의 세기는 SURE로 원본 없이 정할 수 있다.
-
-다음 글에서는 비슷한 영역을 찾는 대신 영상 전체의 기울기를 줄이는 total variation을 다룬다.
 
 ## 참고 문헌
 
