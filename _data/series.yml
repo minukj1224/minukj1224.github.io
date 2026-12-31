@@ -47,7 +47,7 @@
 
 - id: representation
   name: 압축과 표현
-  text: 움직임 보상과 동영상 압축
+  text: 동영상 압축, PCA, SVD, Huffman과 산술 부호
   tags: [Image Compression, Image Representation]
 
 - id: etc
