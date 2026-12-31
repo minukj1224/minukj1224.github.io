@@ -17,7 +17,7 @@
 
 - id: restoration
   name: 잡음과 복원
-  text: 잡음 모델, Wiener, BM3D, Total Variation, Inpainting
+  text: 잡음 모델, Wiener, BM3D, Total Variation, 초해상도
   tags: [Image Restoration, Noise Model, Wiener Filter, Bilateral Filter, Non-local Means, Total Variation, Denoising, Deblurring, Image Quality, PSNR]
 
 - id: color
@@ -37,7 +37,7 @@
 
 - id: geometry
   name: 기하와 카메라
-  text: Homography, 카메라 보정, 스테레오, ICP, 렌즈와 초점
+  text: Homography, 카메라 보정, 스테레오, 구조광, ICP, 렌즈
   tags: [Camera Geometry, Homography, Camera Calibration]
 
 - id: motion
