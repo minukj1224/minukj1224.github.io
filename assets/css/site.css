@@ -71,7 +71,7 @@ svg { display: block; flex: none; }
 .open > .more .ic { transform: rotate(180deg); }
 
 /* 메뉴에서 펼쳐지는 주제 목록 */
-.panel { position: absolute; left: 50%; top: calc(100% + 20px); z-index: 5; padding: 22px 14px 12px; border-radius: 16px; background: var(--bg); box-shadow: 0 0 0 1px var(--line), 0 28px 64px -20px rgba(7, 21, 45, .42); display: none; transform: translateX(calc(-50% + var(--shift, 0px))); }
+.panel { position: absolute; left: 50%; top: calc(100% + 20px); z-index: 5; width: max-content; max-width: calc(100vw - 32px); padding: 22px 14px 12px; border-radius: 16px; background: var(--bg); box-shadow: 0 0 0 1px var(--line), 0 28px 64px -20px rgba(7, 21, 45, .42); display: none; transform: translateX(calc(-50% + var(--shift, 0px))); }
 .panel::before { content: ""; position: absolute; inset: -24px 0 auto; height: 24px; }
 .open > .panel { display: block; animation: panel-in .14s; }
 @keyframes panel-in { from { opacity: 0; } }
@@ -82,11 +82,11 @@ svg { display: block; flex: none; }
 .panel-cols { display: flex; gap: 10px; }
 .panel-cols h2 { padding: 0 12px 6px; color: var(--ink2); font-size: 14px; font-weight: 600; white-space: nowrap; }
 .panel-cols a { display: flex; justify-content: space-between; align-items: baseline; gap: 26px; }
-.panel-parts { display: grid; grid-template-columns: repeat(2, 270px); gap: 4px 6px; margin-top: -10px; }
-.panel-parts a { padding: 10px 12px; }
+.panel-parts { display: grid; grid-template-columns: repeat(2, minmax(0, auto)); gap: 4px 6px; margin-top: -10px; }
+.panel-parts a { height: 100%; padding: 10px 12px; white-space: normal; }
 .panel-parts b { font-weight: 700; }
 .panel-parts small { margin-left: 8px; }
-.panel-parts span { display: block; color: var(--ink2); font-size: 14.5px; font-weight: 400; }
+.panel-parts span { display: block; max-width: 360px; color: var(--ink2); font-size: 14.5px; font-weight: 400; text-wrap: pretty; }
 .panel-all { display: flex; gap: 4px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
 .panel-all a { color: var(--link); font-size: 15px; font-weight: 600; }
 .find-btn { display: flex; align-items: center; gap: 8px; height: 38px; margin-right: 6px; padding: 0 9px 0 13px; border: 0; border-radius: 99px; background: var(--soft); color: var(--ink2); font-size: 15px; }
@@ -491,7 +491,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .nav > ul > li + li { margin-top: 8px; border-top: 1px solid var(--line); }
   .nav > ul > li > a { display: block; padding: 13px 0 9px; color: var(--ink); font-size: 18px; font-weight: 700; }
   .more { display: none; }
-  .panel { position: static; padding: 0 0 8px; box-shadow: none; display: block; transform: none; animation: none; }
+  .panel { position: static; width: auto; max-width: none; padding: 0 0 8px; box-shadow: none; display: block; transform: none; animation: none; }
   .panel a { padding: 7px 0; font-size: 16px; }
   .panel-cols { display: block; }
   .panel-cols section + section { margin-top: 12px; }
