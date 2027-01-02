@@ -107,6 +107,7 @@ layout: default
 {{ body }}
     </div>
     <footer class="post-foot">
+      <p class="rights"><b>© {{ site.author.name }}. <span class="keep">{{ site.data.profile.rights.short }}</span></b>{% for l in site.data.profile.rights.text %} <span>{{ l }}</span>{% endfor %}</p>
       {%- if page.tags.size > 0 %}
       <ul class="tags" aria-label="태그">
         {%- for tag in page.tags %}

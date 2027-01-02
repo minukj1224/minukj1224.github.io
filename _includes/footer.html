@@ -9,6 +9,6 @@
       {%- endfor %}
     </ul>
     {%- assign f_first = site.posts | last %}
-    <small>© {{ f_first.date | date: '%Y' }}–{{ site.time | date: '%Y' }} {{ site.author.name }}</small>
+    <small>© {{ f_first.date | date: '%Y' }}–{{ site.time | date: '%Y' }} {{ site.author.name }}. <span class="keep">{{ site.data.profile.rights.short }}</span></small>
   </div>
 </footer>

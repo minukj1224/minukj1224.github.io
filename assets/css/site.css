@@ -276,6 +276,9 @@ mjx-container.wide { display: block; overflow-x: auto; overflow-y: hidden; paddi
 mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 4px 0; margin: 1.45em 0 !important; }
 mjx-container[display="true"].long { margin-right: calc(var(--out) * -1) !important; }
 
+.rights { margin-bottom: 28px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--ink2); font-size: 14.5px; line-height: 1.65; text-wrap: pretty; }
+.rights > * { display: block; }
+.rights b { color: var(--ink); font-weight: 600; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tags a { display: block; padding: 4px 14px 5px; border-radius: 99px; background: var(--soft); color: var(--ink); font-size: 14.5px; line-height: 1.6; text-decoration: none; }
 .tags a:hover { background: var(--btn); color: var(--btn-ink); }

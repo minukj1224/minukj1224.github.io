@@ -2,6 +2,8 @@
 
 영상처리와 컴퓨터비전 논문 리뷰 블로그. Jekyll로 만들고 GitHub Pages로 배포한다. <https://minukj1224.github.io>
 
+**© Jeong Minuk. 무단 전재 금지, 인용 시 출처 표기.** 글의 일부를 인용할 때는 제목과 주소를 함께 적는다. 논문 그림처럼 저작권이 다른 사람에게 있는 것과 테마의 라이선스는 [LICENSE.md](LICENSE.md)에 적었다.
+
 ## 글 쓰기
 
 `_posts` 아래에 `YYYY-MM-DD-이름.md`로 저장한다.
@@ -72,6 +74,7 @@ python3 tools/paper_figure.py cut paper.pdf 4 55,60,556,292 PFT "PFT 전체 구�
 
 - 첫 화면의 제목과 그 아래 문장은 `_data/profile.yml`의 `headline`과 `lead`에 적는다.
 - 소개 글은 `about.md`에 쓴다. 그 아래의 "경력"은 `_data/profile.yml`의 `career`에 적는다.
+- 글 아래와 모든 페이지의 맨 아래에 나오는 저작권 문구는 `_data/profile.yml`의 `rights`에 적는다.
 - 위쪽 메뉴는 `_data/navigation.yml`에 적는다. 논문 리뷰에서 펼쳐지는 주제는 `_data/topics.yml`에 적은 순서대로 `group`마다 나오고, 영상처리에서 펼쳐지는 묶음은 `_data/series.yml`에서 읽는다.
 - 영상처리 글을 모은 페이지(`/image-processing/`)에는 글마다 `excerpt`의 첫 문장이 나온다. 앞의 번호는 날짜 순서이다.
 - 글이 없는 묶음은 나오지 않는다. 묶음이 다섯 개를 넘으면 홈에는 묶음마다 네 편씩만 나오고 OpenCV 기초가 함께 나온다. 모은 페이지의 위쪽에는 묶음으로 바로 가는 목록이 생긴다.
@@ -113,7 +116,7 @@ python3 tools/paper_figure.py cut paper.pdf 4 55,60,556,292 PFT "PFT 전체 구�
 
 | 위치 | 내용 |
 | --- | --- |
-| `_data/profile.yml` | 첫 화면의 문구, 소개의 경력 |
+| `_data/profile.yml` | 첫 화면의 문구, 소개의 경력, 저작권 문구 |
 | `_data/topics.yml` | 주제 이름과 태그, 메뉴의 묶음 |
 | `_data/series.yml` | 영상처리 글의 묶음 |
 | `_data/figures/` | 글마다 붙는 그림의 설명과 출처 |
