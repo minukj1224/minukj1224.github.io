@@ -418,7 +418,9 @@ html:has(dialog[open]) { overflow: hidden; }
 .foot ul { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 .foot a { color: var(--ink); text-decoration: none; }
 .foot a:hover { text-decoration: underline; }
-.foot small { flex-basis: 100%; font-size: 14px; }
+.foot-end { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 40px; }
+.foot small { font-size: 14px; }
+.foot small b { font-size: inherit; }
 
 /* 코드 색 */
 .highlight .k, .highlight .kn, .highlight .kd, .highlight .kc, .highlight .ow, .highlight .nt { color: var(--k2); }

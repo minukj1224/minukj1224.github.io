@@ -73,6 +73,7 @@ python3 tools/paper_figure.py cut paper.pdf 4 55,60,556,292 PFT "PFT 전체 구�
 ## 첫 화면, 메뉴, 소개
 
 - 첫 화면의 제목과 그 아래 문장은 `_data/profile.yml`의 `headline`과 `lead`에 적는다.
+- 맨 아래의 "오늘 방문자"는 무료 카운터 [Abacus](https://github.com/JasonLovesDoggo/abacus)에 날짜마다 따로 센다. 브라우저마다 하루에 한 번만 세고, 날짜는 한국 시간이다. 카운터에서 쓰는 이름은 `_config.yml`의 `visitors`에 적는다. 지우면 세지 않고 화면에도 나오지 않는다. 카운터에 연결되지 않을 때는 숫자만 나오지 않는다.
 - 소개 글은 `about.md`에 쓴다. 그 아래의 "경력"은 `_data/profile.yml`의 `career`에 적는다.
 - 글 아래와 모든 페이지의 맨 아래에 나오는 저작권 문구는 `_data/profile.yml`의 `rights`에 적는다.
 - 위쪽 메뉴는 `_data/navigation.yml`에 적는다. 논문 리뷰에서 펼쳐지는 주제는 `_data/topics.yml`에 적은 순서대로 `group`마다 나오고, 영상처리에서 펼쳐지는 묶음은 `_data/series.yml`에서 읽는다.

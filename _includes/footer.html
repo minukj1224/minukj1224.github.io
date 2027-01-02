@@ -9,6 +9,11 @@
       {%- endfor %}
     </ul>
     {%- assign f_first = site.posts | last %}
-    <small>© {{ f_first.date | date: '%Y' }}–{{ site.time | date: '%Y' }} {{ site.author.name }}. <span class="keep">{{ site.data.profile.rights.short }}</span></small>
+    <div class="foot-end">
+      <small>© {{ f_first.date | date: '%Y' }}–{{ site.time | date: '%Y' }} {{ site.author.name }}. <span class="keep">{{ site.data.profile.rights.short }}</span></small>
+      {%- if site.visitors %}
+      <small class="today" hidden>오늘 방문자 <b></b>명</small>
+      {%- endif %}
+    </div>
   </div>
 </footer>

@@ -75,6 +75,24 @@
     addEventListener('scroll', setTop, { passive: true });
   }
 
+  // 오늘 방문자 수. 브라우저마다 하루(한국 날짜)에 한 번만 센다. 수를 읽지 못하면 아무것도 보이지 않는다
+  function visits(name) {
+    var label = $('.today'), home = $('link[rel="canonical"]'), seen = true;
+    if (!label || !window.fetch || navigator.webdriver || /bot|crawl|spider|headless|lighthouse/i.test(navigator.userAgent)) return;
+    var day = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
+    // 실제 주소에서만 센다. 저장소를 막은 브라우저는 다시 들어온 것인지 알 수 없어 세지 않는다
+    if (home && new URL(home.href).origin === location.origin) try { seen = localStorage.getItem('visit') === day; localStorage.setItem('visit', day); } catch (e) { seen = true; }
+    fetch('https://abacus.jasoncameron.dev/' + (seen ? 'get/' : 'hit/') + name + '/' + day, { cache: 'no-store', keepalive: true }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (d) {
+      if (!(d.value > 0)) return;
+      $('b', label).textContent = d.value.toLocaleString('ko-KR');
+      label.hidden = false;
+    }).catch(function () { if (!seen) localStorage.removeItem('visit'); });
+  }
+  if (document.body.dataset.visitors) visits(document.body.dataset.visitors);
+
   // 글 검색
   var finder, posts;
   function openFinder() {

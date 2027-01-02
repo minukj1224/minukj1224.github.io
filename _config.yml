@@ -18,6 +18,9 @@ social:
   links:
     - https://github.com/minukj1224
 
+# 오늘 방문자 수를 세는 카운터(abacus.jasoncameron.dev)에서 쓰는 이름. 지우면 세지 않고 화면에도 나오지 않는다
+visitors: visits-mupkyl9x2d
+
 plugins:
   - jekyll-seo-tag
   - jekyll-feed

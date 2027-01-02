@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="{{ page.lang | default: site.lang | default: 'ko' }}">
 {% include head.html %}
-<body class="is-{{ page.layout | default: 'page' }}">
+<body class="is-{{ page.layout | default: 'page' }}"{% if site.visitors %} data-visitors="{{ site.visitors }}"{% endif %}>
 {% include header.html %}
 <main id="main">
 {{ content }}
